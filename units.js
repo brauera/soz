@@ -423,7 +423,25 @@
     { id: 's-misc', kind: 's', title: 'Новое из конспекта', sub: 'слова, которые ещё не разложены по темам', topic: 'misc' },
   ];
 
+
+  /*
+   * Этапы курса — дорожка на главном экране. В этапе: блоки слов и грамматики (units),
+   * шаг «Составляем предложения», история (story — id из data/stories.txt) и итоговая проверка.
+   */
+  const STAGES = [
+    { id: 'e1', title: 'Знакомство', sub: 'буквы, приветствия, «я — …», семья', units: ['g-abc', 's-talk', 'g-cop', 's-people'], story: 'st1' },
+    { id: 'e2', title: 'Мой мир', sub: 'числа, еда, «мой», «у меня есть»', units: ['g-harm', 's-num', 'g-poss', 's-food'], story: 'st2' },
+    { id: 'e3', title: 'В городе', sub: 'где, куда, откуда; транспорт и дом', units: ['g-case', 's-city', 'g-order', 's-home'], story: 'st3' },
+    { id: 'e4', title: 'Каждый день', sub: 'настоящее время, «не», покупки, время', units: ['g-pres', 's-shop', 'g-neg', 's-time'], story: 'st4' },
+    { id: 'e5', title: 'Что было', sub: 'прошедшее время, «кого? чей?», работа, здоровье', units: ['g-acc', 's-work', 'g-past', 's-health'], story: 'st5' },
+    { id: 'e6', title: 'Планы и вопросы', sub: 'вопросы, будущее время, чувства, погода', units: ['g-q', 's-feel', 'g-fut', 's-nature'], story: 'st6' },
+    { id: 'e7', title: 'Просьбы и желания', sub: 'просьбы, magic table, «хочу, нужно, могу»', units: ['g-imp', 'g-magic', 's-act', 'g-modal'], story: 'st7' },
+    { id: 'e8', title: 'Сравниваем и уточняем', sub: 'качества, послелоги, сравнение', units: ['s-qual', 'g-post', 's-func', 'g-cmp'], story: 'st8' },
+    { id: 'e9', title: 'Сложные фразы', sub: 'уже сделал, если, который, когда', units: ['g-perf', 'g-cond', 'g-rel', 'g-conv', 'g-voice'], story: 'st9' },
+    { id: 'e10', title: 'Свободная речь', sub: 'понятия, выражения, новое из конспекта', units: ['s-abstract', 's-idiom', 's-misc'], story: 'st10' },
+  ];
+
   const byId = new Map(UNITS.map((u) => [u.id, u]));
 
-  global.AzUnits = { UNITS, byId };
+  global.AzUnits = { UNITS, STAGES, byId };
 })(typeof window !== 'undefined' ? window : globalThis);

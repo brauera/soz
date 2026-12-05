@@ -44,6 +44,8 @@
       pprogress: {},  // id фразы из разговорника → как у слов
       drillStats: {}, // вид задания на окончания → { c: верно, w: ошибок }
       units: {},      // id блока курса → { n: пройдено уроков, d: день последнего урока }
+      path: {},       // шаги этапов вне блоков (предложения, история, проверка): id → { n, d }
+      xp: null,       // очки опыта; null — ещё не посчитаны по прежнему прогрессу
       hidden: {},     // скрытые слова
       shidden: {},    // скрытые предложения
       overrides: {},  // id слова → исправленный перевод
@@ -87,6 +89,9 @@
   const BASE_URL = 'data/base.json';
   let WORD_TOPICS = {};
   let BASE = [];
+  // истории для этапов курса: id → { title, titleRu, steps }
+  const STORIES_URL = 'data/stories.txt';
+  let STORIES = new Map();
   const TOPIC_NAMES = { shop: 'Магазин', taxi: 'Такси', courier: 'Курьер' };
   let EXAMPLES = null;
   try { docText = localStorage.getItem(KEY_DOC); } catch (e) { /* нет доступа */ }
@@ -423,6 +428,45 @@
       const res = await fetch(BASE_URL);
       if (res.ok) BASE = await res.json();
     } catch (e) { /* без базового словаря */ }
+    try {
+      const res = await fetch(STORIES_URL);
+      if (res.ok) STORIES = parseStories(await res.text());
+    } catch (e) { /* без историй этапы обходятся остальными шагами */ }
+  }
+
+  /*
+   * Истории этапов лежат простым текстом (data/stories.txt), поля разделены « | »:
+   *   # st1 | Azərbaycanca başlıq | Русское название
+   *   Anar: Реплика. | Перевод.            -: Слова автора. | Перевод.
+   *   ? Вопрос? | верный ответ | неверный | неверный
+   *   _ Leyla: Реплика с [пропуском]. | Перевод. | неверное | неверное | неверное
+   */
+  function parseStories(text) {
+    const map = new Map();
+    let cur = null;
+    for (const raw of text.split('\n')) {
+      const line = raw.trim();
+      if (!line) continue;
+      const f = line.split(/\s+\|\s+/).map((x) => x.trim());
+      if (line[0] === '#') {
+        cur = { id: f[0].slice(1).trim(), title: f[1] || '', titleRu: f[2] || '', steps: [] };
+        map.set(cur.id, cur);
+        continue;
+      }
+      if (!cur) continue;
+      if (line[0] === '?') {
+        if (f.length >= 3) cur.steps.push({ t: 'q', q: f[0].slice(1).trim(), a: f[1], w: f.slice(2) });
+        continue;
+      }
+      const m = /^(_\s*)?([^:]{1,24}):\s*(.+)$/.exec(f[0]);
+      if (!m || f.length < 2) continue;
+      const step = { t: 'l', who: m[2].trim() === '-' ? '' : m[2].trim(), ru: f[1] };
+      const g = /^(.*)\[([^\]]+)\](.*)$/.exec(m[3]);
+      if (m[1] && g && f.length >= 4) Object.assign(step, { pre: g[1], gap: g[2], post: g[3], w: f.slice(2) });
+      step.az = m[3].replace(/[[\]]/g, '').trim();
+      cur.steps.push(step);
+    }
+    return map;
   }
 
   async function loadMeta() {
@@ -713,14 +757,6 @@
     };
   }
 
-  const visibleUnits = () => UNITS.filter((u) => !unitInfo(u).empty);
-
-  // следующий по курсу блок: первый непройденный; в смысловом достаточно нескольких уроков
-  function currentUnit() {
-    const open = visibleUnits().filter((u) => !unitInfo(u).complete);
-    return open.find((u) => u.kind === 'g' || ((S.units[u.id] || {}).n || 0) < PATH_LESSONS) || open[0] || null;
-  }
-
   function lessonLabel(info) {
     return info.complete ? 'Повторить' : `Урок ${Math.min(info.done + 1, info.lessons)} из ${info.lessons}`;
   }
@@ -819,20 +855,172 @@
     return items.concat(shuffle(body), builds);
   }
 
+  /* ---------- этапы: дорожка на главном экране ---------- */
+
+  const STAGES = (window.AzUnits && AzUnits.STAGES) || [];
+  const CHECK_PASS = 0.8;   // доля верных ответов, с которой проверка этапа засчитывается
+
+  const stageUnits = (st) => st.units.map((id) => uById.get(id)).filter((u) => u && !unitInfo(u).empty);
+
+  // предложения конспекта по грамматике этапа, без повторов
+  function stageSents(st) {
+    return cached('ss:' + st.id, () => {
+      const seen = new Set();
+      const out = [];
+      for (const u of stageUnits(st)) {
+        for (const s of unitSents(u)) if (!seen.has(s.id)) { seen.add(s.id); out.push({ s, u }); }
+      }
+      return out;
+    });
+  }
+
+  const stageWords = (st) => cached('sw:' + st.id, () => [].concat(...stageUnits(st).map((u) => unitWords(u))));
+
+  /*
+   * Шаги этапа: два блока, «Составляем предложения», остальные блоки, история и проверка.
+   * Блок считается пройденным после PATH_LESSONS уроков (или когда в нём всё пройдено);
+   * слова темы, уже знакомые по тренировке дня, идут в зачёт как пройденные уроки.
+   */
+  function stageNodes(st) {
+    const units = stageUnits(st).map((u) => {
+      const info = unitInfo(u);
+      const need = Math.min(PATH_LESSONS, info.lessons);
+      const got = u.kind === 's' ? Math.max(info.n, Math.floor(info.seen / LESSON_WORDS)) : info.done;
+      const n = info.complete ? need : Math.min(need, got);
+      return {
+        id: 'u:' + u.id, kind: 'unit', stage: st, unit: u, title: u.title,
+        sub: `${u.kind === 'g' ? 'грамматика' : 'слова'} · ${u.sub}`, need, n, done: n >= need,
+      };
+    });
+    if (!units.length) return [];
+    const extra = (kind, title, sub) => {
+      const id = st.id + ':' + kind;
+      const n = S.path[id] && S.path[id].n ? 1 : 0;
+      return { id, kind, stage: st, title, sub, need: 1, n, done: n >= 1 };
+    };
+    const nodes = units.slice(0, 2);
+    if (stageSents(st).length >= 4) nodes.push(extra('sent', 'Составляем предложения', 'собрать фразы из слов этапа'));
+    nodes.push(...units.slice(2));
+    const story = STORIES.get(st.story);
+    if (story) nodes.push(extra('story', `История: ${story.titleRu || story.title}`, 'прочитать и ответить на вопросы'));
+    nodes.push(extra('check', 'Проверка этапа', `слова и грамматика этапа, нужно ${Math.round(CHECK_PASS * 100)}% верных`));
+    return nodes;
+  }
+
+  function pathInfo() {
+    const stages = STAGES.map((st) => {
+      const nodes = stageNodes(st);
+      const done = nodes.filter((n) => n.done).length;
+      return { st, nodes, done, complete: nodes.length > 0 && done === nodes.length };
+    }).filter((x) => x.nodes.length);
+    let current = null;
+    for (const x of stages) {
+      current = x.nodes.find((n) => !n.done) || null;
+      if (current) break;
+    }
+    return { stages, current };
+  }
+
+  function findNode(id) {
+    for (const st of STAGES) {
+      const n = stageNodes(st).find((x) => x.id === id);
+      if (n) return n;
+    }
+    return null;
+  }
+
+  // «Составляем предложения»: фразы конспекта по грамматике этапа и примеры к его словам
+  function buildStageSent(st, node) {
+    const lvl = node.done ? 'medium' : 'easy';
+    const practice = (x) => (S.sprogress[x.s.id] ? S.sprogress[x.s.id].s : 0);
+    const sents = shuffle(stageSents(st).slice()).sort((a, b) => practice(a) - practice(b) || a.s.level - b.s.level).slice(0, 5);
+    const words = stageWords(st).filter((c) => buildableExample(c));
+    // сначала примеры к уже знакомым словам
+    const cards = shuffle(words.filter((c) => S.progress[c.id])).concat(shuffle(words.filter((c) => !S.progress[c.id]))).slice(0, 8 - sents.length);
+    return shuffle(sents.map((x) => ({ t: 'u', id: x.s.id, lvl })).concat(cards.map((c) => ({ t: 's', id: c.id }))));
+  }
+
+  // История: реплики открываются по одной, между ними вопросы и пропуски, в конце — собрать две реплики
+  function buildStory(st) {
+    const story = STORIES.get(st.story);
+    if (!story) return [];
+    const items = story.steps.map((step, i) => ({ t: 'y', sid: story.id, i }));
+    const lines = story.steps.filter((x) => {
+      if (x.t !== 'l') return false;
+      const n = AzGrammar.tokens(x.az).length;
+      return n >= 3 && n <= 7;
+    });
+    for (const x of shuffle(lines.slice()).slice(0, 2)) {
+      items.push({ t: 'b', id: 'y' + AzParser.util.hashKey(x.az), az: x.az, ru: x.ru, label: 'Соберите реплику из истории' });
+    }
+    return items;
+  }
+
+  // Проверка этапа: слова в обе стороны, пары, окончания, вставка слова и сборка — всё из материала этапа
+  function buildStageCheck(st) {
+    const words = stageWords(st);
+    const box = (c) => S.progress[c.id];
+    const seen = words.filter(box).sort((a, b) => box(a).b - box(b).b || box(a).d - box(b).d);
+    const ids = pickDistinct(words.filter((c) => !box(c)), 6, pickDistinct(seen, 6)).map((c) => c.id);
+    const items = [];
+    ids.forEach((id, k) => items.push({ t: 'w', id, dir: k % 2 ? 'rev' : 'fwd' }));
+    if (ids.length >= 3) items.push({ t: 'm', ids: ids.slice(0, 5) });
+    const units = stageUnits(st);
+    const drills = DRILLS ? [...new Set([].concat(...units.map((u) => u.drills || [])))] : [];
+    if (drills.length) for (let k = 0; k < 4; k++) items.push({ t: 'e', only: drills });
+    for (const u of units.filter((x) => x.quiz)) {
+      for (const i of shuffle(u.quiz.map((_, k) => k)).slice(0, 2)) items.push({ t: 'z', u: u.id, i });
+    }
+    const used = new Set();
+    // в этапе без блоков слов (одна грамматика) заданий на предложения больше
+    const wantCloze = ids.length ? 3 : 6;
+    for (let pass = 0; pass < 3 && used.size < wantCloze; pass++) {
+      for (const u of shuffle(units.filter((x) => !x.noCloze && unitSents(x).length))) {
+        if (used.size >= wantCloze) break;
+        for (const s of shuffle(unitSents(u).slice()).slice(0, 12)) {
+          if (used.has(s.id)) continue;
+          const cz = AzGrammar.makeCloze(s, u.focus, LEX, u.variants);
+          if (!cz || !cz.hit) continue;
+          used.add(s.id);
+          items.push({ t: 'c', id: s.id, cz, u: u.id });
+          break;
+        }
+      }
+    }
+    const builds = shuffle(stageSents(st).filter((x) => !used.has(x.s.id))).slice(0, ids.length ? 2 : 4).map((x) => ({ t: 'u', id: x.s.id, lvl: 'easy' }));
+    return shuffle(items).concat(builds);
+  }
+
+  function startNode(node) {
+    if (!node) return;
+    if (node.kind === 'unit') { startLesson(node.unit); return; }
+    const st = node.stage;
+    const items = node.kind === 'sent' ? buildStageSent(st, node) : node.kind === 'story' ? buildStory(st) : buildStageCheck(st);
+    startSession(items, node.kind, null, null, node);
+  }
+
   function startLesson(u) {
     const items = buildUnitLesson(u);
     if (!items.some((it) => it.t !== 'g')) { toast('В этом блоке пока нет заданий'); return; }
-    startSession(items, 'unit', null, u);
+    startSession(items, 'unit', null, u, findNode('u:' + u.id));
   }
 
-  function startSession(items, mode, topic, unit) {
+  // очки опыта за пройденное: урок 10, история 15, проверка этапа 20; +5 за почти безошибочное прохождение
+  const XP_BASE = { story: 15, check: 20 };
+
+  function startSession(items, mode, topic, unit, node) {
     if (!items.length) { toast('Нечего тренировать'); return; }
+    const stage = node ? node.stage : null;
     session = {
       queue: items, idx: 0, answered: 0, correct: 0, sentences: 0, phrases: 0,
       failed: new Set(), graded: new Set(), requeued: {}, newIds: new Set(), mode: mode || 'daily', topic: topic || null,
       unit: unit ? unit.id : null, completed: false,
-      // в уроке неправильные варианты берутся из слов этого же блока
-      pool: unit && unit.kind === 's' ? unitWords(unit) : null,
+      // шаг дорожки: урок блока, предложения, история или проверка
+      node: node ? node.id : null, lesson: !!(unit || node),
+      stageDone: stage ? pathInfo().stages.some((x) => x.st === stage && x.complete) : false,
+      storyOpen: new Set(), xp: 0, passed: true,
+      // в уроке неправильные варианты берутся из слов этого же блока или этапа
+      pool: unit && unit.kind === 's' ? unitWords(unit) : stage && mode === 'check' ? stageWords(stage) : null,
     };
     view = 'quiz';
     window.scrollTo(0, 0);
@@ -861,7 +1049,7 @@
       // в уроке слово спрашивают дважды — «коробка» растёт только за первый верный ответ
       if (!session.failed.has(id) && !session.graded.has(id)) {
         // сразу ответил верно на новое — скорее всего, уже знакомо; в уроке слово только что показали
-        p.b = isNew ? (session.unit ? 1 : 2) : Math.min(MAX_BOX, p.b + 1);
+        p.b = isNew ? (session.lesson ? 1 : 2) : Math.min(MAX_BOX, p.b + 1);
         p.d = day + INTERVALS[p.b];
       }
     } else {
@@ -881,7 +1069,7 @@
     if (isNew && t === 'w') session.newIds.add(id);
     countAnswer(ok);
     // дневной лимит новых слов расходует только тренировка дня
-    if (isNew && t === 'w' && !session.unit) {
+    if (isNew && t === 'w' && !session.lesson) {
       const ds = S.days[day];
       ds.n = (ds.n || 0) + 1;
     }
@@ -903,7 +1091,8 @@
     if (it.t === 'p') return pById.has(it.id);
     if (it.t === 'e') return !!DRILLS;
     if (it.t === 'g' || it.t === 'z') return uById.has(it.u);
-    if (it.t === 'i' || it.t === 'm') return true;
+    if (it.t === 'i' || it.t === 'm' || it.t === 'b') return true;
+    if (it.t === 'y') return STORIES.has(it.sid);
     if (it.t === 'c' || it.t === 'u') return sById.has(it.id) && !S.shidden[it.id];
     const card = byId.get(it.id);
     if (!card || S.hidden[card.id]) return false;
@@ -921,16 +1110,46 @@
     else if (it.t === 'z') nextQuiz(it);
     else if (it.t === 'c') q = { kind: 'cloze', sent: sById.get(it.id), cz: it.cz, options: it.cz.options, picked: null };
     else if (it.t === 'u') nextUnitSentence(it);
-    else nextWord(byId.get(it.id), it.dir);
+    else if (it.t === 'y') nextStoryStep(it);
+    else if (it.t === 'b') {
+      const sent = { id: it.id, az: it.az, ru: it.ru };
+      q = { kind: 'sent', lesson: true, free: true, label: it.label, sent, task: AzGrammar.makeTask(sent, 'easy', LEX), chosen: [], result: null };
+    } else nextWord(byId.get(it.id), it.dir);
     return true;
   }
 
+  // шаг истории: новая реплика, реплика с пропуском или вопрос по прочитанному
+  function nextStoryStep(it) {
+    const story = STORIES.get(it.sid);
+    const step = story.steps[it.i];
+    q = { kind: 'story', story, i: it.i, step, picked: 0 };
+    const wrong = step.t === 'q' || step.gap ? shuffle(step.w.slice()).slice(0, 3).map((w) => ({ text: w, correct: false })) : null;
+    if (wrong) {
+      q.options = shuffle([{ text: step.t === 'q' ? step.a : step.gap, correct: true }].concat(wrong));
+      q.picked = null;
+    }
+  }
+
   function finishSession() {
-    if (session.unit && !session.completed) {
+    if (!session.completed) {
       session.completed = true;
-      const st = S.units[session.unit] || (S.units[session.unit] = { n: 0, d: 0 });
-      st.n++;
-      st.d = today();
+      const day = today();
+      const rate = session.answered ? session.correct / session.answered : 1;
+      if (session.unit) {
+        const st = S.units[session.unit] || (S.units[session.unit] = { n: 0, d: 0 });
+        st.n++;
+        st.d = day;
+      } else if (session.node) {
+        // проверка этапа засчитывается только при достаточной доле верных ответов
+        session.passed = session.mode !== 'check' || rate >= CHECK_PASS;
+        if (session.passed) {
+          const p = S.path[session.node] || (S.path[session.node] = { n: 0, d: 0 });
+          p.n++;
+          p.d = day;
+        }
+      }
+      session.xp = session.passed ? (XP_BASE[session.mode] || 10) + (session.answered >= 5 && rate >= 0.9 ? 5 : 0) : 5;
+      S.xp = (S.xp || 0) + session.xp;
       save();
     }
     view = 'summary';
@@ -1206,7 +1425,8 @@
       session.phrases++;
       gradeSrs(S.pprogress, q.phrase.id, q.result.ok, 'p');
     } else if (q.lesson) {
-      noteSent(q.sent.id, q.result.ok);
+      // реплика из истории (free) в статистику предложений конспекта не идёт
+      if (!q.free) noteSent(q.sent.id, q.result.ok);
       session.sentences++;
       countAnswer(q.result.ok);
       save();
@@ -1654,12 +1874,19 @@
     sync: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg>',
     flame: '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 2 1 3 2 3.5C11 9 11 5 12 2z"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 5 13.5h6L10 22l9-12.5h-6z"/></svg>',
+    bricks: '<svg viewBox="0 0 24 24"><path d="M3.5 6h8v5h-8zM12.5 6h8v5h-8zM8 13h8v5H8z"/></svg>',
+    tiles: '<svg viewBox="0 0 24 24"><path d="M4 7h6M13 7h7M4 12h9M16 12h4M4 17h4M11 17h7"/></svg>',
+    story: '<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"/></svg>',
+    flag: '<svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h12l-2.5 4L18 13H6"/></svg>',
   };
 
+  // «Уроки» теперь на главной в виде этапов; страница блока открывается из шага
   function tabbar(active) {
+    if (active === 'units' || active === 'unit') active = 'home';
     const tab = (id, label) =>
       `<button class="tab ${active === id ? 'on' : ''}" data-act="go" data-view="${id}" aria-label="${label}">${ICONS[id]}<span>${label}</span></button>`;
-    return `<nav class="tabbar">${tab('home', 'Сегодня')}${UNITS.length ? tab('units', 'Уроки') : ''}${tab('words', 'Слова')}${PHRASES.length ? tab('phrases', 'Фразы') : ''}${tab('settings', 'Настройки')}</nav>`;
+    return `<nav class="tabbar">${tab('home', 'Обучение')}${tab('words', 'Слова')}${PHRASES.length ? tab('phrases', 'Фразы') : ''}${tab('settings', 'Настройки')}</nav>`;
   }
 
   function weekDots() {
@@ -1685,40 +1912,32 @@
     const pc = phraseCounts();
     const planned = Math.min(c.due, WORDS_PER_SESSION) + Math.min(c.newLeft, WORDS_PER_SESSION) +
       Math.min(pc.due, PHRASES_DUE_MAX) + pc.newLeft;
+    // тренировка дня — одной строкой: повторения по сроку и новые слова из конспекта
     let main;
     if (!ALL.length) {
       main = `<div class="card hero"><h2>Слов пока нет</h2><p class="muted">${syncError ? esc(syncError) : 'Загрузите документ, чтобы начать.'}</p>
         <button class="btn primary" data-act="sync">Загрузить из Google Docs</button></div>`;
     } else if (planned > 0) {
-      main = `<div class="card hero">
-        <div class="hero-title">Тренировка дня</div>
-        <div class="hero-nums">
-          <div><b>${c.due + Math.min(pc.due, PHRASES_DUE_MAX)}</b><span>${plural(c.due + Math.min(pc.due, PHRASES_DUE_MAX), 'повторение', 'повторения', 'повторений')}</span></div>
-          <div><b>${c.newLeft}</b><span>${plural(c.newLeft, 'новое слово', 'новых слова', 'новых слов')}</span></div>
-        </div>
-        <ul class="plan muted small">
-          <li>слова с азербайджанского на русский и обратно</li>
-          <li>сборка фраз из примеров к этим словам</li>
-          ${PHRASES.length ? `<li>фразы для магазина, такси и курьера${pc.newLeft ? ` — ${pc.newLeft} ${plural(pc.newLeft, 'новая', 'новые', 'новых')}` : ''}</li>` : ''}
-          ${DRILLS ? '<li>окончания: где? куда? я, ты, вчера…</li>' : ''}
-        </ul>
-        <button class="btn primary big" data-act="start">Начать тренировку</button>
-      </div>`;
+      const due = c.due + Math.min(pc.due, PHRASES_DUE_MAX);
+      main = `<section class="card daily">
+        <div class="daily-main"><b>Тренировка дня</b>
+          <span class="muted">${due} ${plural(due, 'повторение', 'повторения', 'повторений')} · ${c.newLeft} ${plural(c.newLeft, 'новое слово', 'новых слова', 'новых слов')} из конспекта</span></div>
+        <button class="btn primary" data-act="start">Начать</button>
+      </section>`;
     } else {
-      main = `<div class="card hero done">
-        <div class="hero-title">Тренировка дня</div>
-        <h2>На сегодня всё</h2>
-        <p class="muted">Все повторения сделаны. Следующие слова появятся завтра.</p>
-        <div class="row">
-          ${c.fresh ? '<button class="btn primary" data-act="more">Ещё 10 новых</button>' : ''}
-          ${buildHardQueue().length ? '<button class="btn" data-act="hard">Трудные слова</button>' : ''}
-        </div>
-      </div>`;
+      const hard = buildHardQueue().length;
+      main = `<section class="card daily done">
+        <div class="daily-main"><b>Тренировка дня сделана</b><span class="muted">Следующие повторения появятся завтра.</span></div>
+        ${c.fresh ? '<button class="btn" data-act="more">Ещё 10 новых</button>' : hard ? '<button class="btn" data-act="hard">Трудные слова</button>' : ''}
+      </section>`;
     }
     $app.innerHTML = `
       <header class="top">
-        <div class="brand"><span class="logo">ə</span><div><h1>Söz</h1><p>азербайджанские слова</p></div></div>
-        <div class="streak ${st.todayDone ? 'lit' : ''}" title="Дней подряд с выполненной целью">${ICONS.flame}<b>${st.n}</b></div>
+        <div class="brand"><span class="logo">ə</span><div><h1>Söz</h1><p>азербайджанский по шагам</p></div></div>
+        <div class="top-stats">
+          <div class="xp" title="Очки опыта">${ICONS.bolt}<b>${S.xp || 0}</b></div>
+          <div class="streak ${st.todayDone ? 'lit' : ''}" title="Дней подряд с выполненной целью">${ICONS.flame}<b>${st.n}</b></div>
+        </div>
       </header>
       <section class="card goal">
         <div class="goal-head"><span>Цель на сегодня</span><b>${td.a} / ${goal}</b></div>
@@ -1726,7 +1945,7 @@
         <div class="week">${weekDots()}</div>
       </section>
       ${main}
-      ${ALL.length ? courseCard() : ''}
+      ${ALL.length ? pathHtml() : ''}
       <section class="stats">
         <div><b>${c.learned}</b><span>выучено</span></div>
         <div><b>${c.learning}</b><span>изучаю</span></div>
@@ -1877,8 +2096,66 @@
     if (btn) btn.focus({ preventScroll: true });
   }
 
+  /*
+   * История: слева и справа — реплики двух собеседников, по центру — слова автора.
+   * Нажатие на реплику открывает перевод. Под текстом — кнопка «Дальше», вопрос или варианты для пропуска.
+   */
+  function renderStory() {
+    const { story, i, step } = q;
+    const answered = q.picked !== null;
+    const ok = !!q.options && answered && q.picked >= 0 && q.options[q.picked].correct;
+    const speakers = [];
+    for (const s of story.steps) if (s.t === 'l' && s.who && !speakers.includes(s.who)) speakers.push(s.who);
+    const lines = [];
+    story.steps.forEach((s, k) => {
+      if (s.t !== 'l' || k > i) return;
+      const cur = k === i;
+      // пока пропуск не выбран, в реплике стоит прочерк
+      const text = cur && s.gap && !answered
+        ? `${esc(s.pre)}<span class="gap"></span>${esc(s.post)}`
+        : cur && s.gap ? `${esc(s.pre)}<mark>${esc(s.gap)}</mark>${esc(s.post)}` : esc(s.az);
+      // у реплики с пропуском перевод виден сразу: выбирать нужно форму слова, а не угадывать смысл
+      const open = session.storyOpen.has(k) || (cur && !!s.gap);
+      const side = !s.who ? 'narr' : speakers.indexOf(s.who) % 2 ? 'right' : 'left';
+      lines.push(`<li class="sl ${side}${cur ? ' new' : ''}" data-act="sline" data-i="${k}">
+        ${s.who ? `<b class="who">${esc(s.who)}</b>` : ''}<span lang="az">${text}</span>
+        ${open ? `<small class="tr">${esc(s.ru)}</small>` : ''}</li>`);
+    });
+    let task = '';
+    if (q.options) {
+      const opts = q.options.map((o, k) => {
+        let cls = 'opt';
+        if (answered) cls += o.correct ? ' right' : k === q.picked ? ' wrong' : ' dim';
+        return `<button class="${cls}" data-act="${answered ? (o.correct ? 'next' : 'noop') : 'pick'}" data-i="${k}"><kbd>${k + 1}</kbd><span>${esc(o.text)}</span></button>`;
+      }).join('');
+      task = `<div class="story-task">
+        <div class="story-q">${step.t === 'q' ? esc(step.q) : 'Какое слово пропущено?'}</div>
+        <div class="opts">${opts}</div>
+        ${answered ? `<div class="story-res ${ok ? 'ok' : 'bad'}">${ok ? 'Верно' : q.picked < 0 ? 'Запомните' : 'Неверно'}</div>` : '<button class="link idk" data-act="idk">Не знаю</button>'}
+      </div>`;
+    }
+    $app.innerHTML = `
+      <div class="quiz story">
+        ${quizTop()}
+        <div class="story-head">
+          <div class="label">История</div>
+          <h2 lang="az">${esc(story.title)}</h2>
+          <div class="muted small">${esc(story.titleRu)} · нажмите на реплику, чтобы увидеть перевод</div>
+        </div>
+        <ol class="story-lines">${lines.join('')}</ol>
+        ${task}
+        ${answered ? '<div class="page-actions story-next"><button class="btn primary big" data-act="next">Дальше</button></div>' : ''}
+      </div>`;
+    // новая реплика и задание — внизу, прокручиваем к ним
+    const last = $app.querySelector('.story-next') || $app.querySelector('.story-task') || $app.querySelector('.sl.new');
+    if (last && last.scrollIntoView) last.scrollIntoView({ block: 'end' });
+    const btn = $app.querySelector('.story-next .btn');
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
   function renderQuiz() {
     if (q.kind === 'sent') return renderSentence();
+    if (q.kind === 'story') return renderStory();
     if (q.kind === 'guide' || q.kind === 'intro') return renderPage();
     if (q.kind === 'pairs') return renderPairs();
     if (q.kind !== 'word') return renderChoice();
@@ -1968,7 +2245,7 @@
         <div class="fb-line muted">${esc(sent.ru)}</div>
         ${card ? `<div class="fb-line"><span class="muted">слово:</span> <b lang="az">${esc(card.az)}</b> — ${esc(card.gloss)}</div>` : ''}
         <div class="fb-actions">
-          ${card || q.lesson ? '<button class="link" data-act="hide-sent" title="Если во фразе ошибка">Ошибка во фразе?</button>' : '<span></span>'}
+          ${card || (q.lesson && !q.free) ? '<button class="link" data-act="hide-sent" title="Если во фразе ошибка">Ошибка во фразе?</button>' : '<span></span>'}
           <button class="btn primary" data-act="next">Дальше</button>
         </div>
       </div>`;
@@ -1980,7 +2257,7 @@
         <div class="prompt sent-prompt">
           <div class="label">${card
             ? `Соберите фразу со словом <b lang="az">${esc(card.az)}</b>`
-            : q.lesson ? 'Соберите предложение'
+            : q.lesson ? esc(q.label || 'Соберите предложение')
               : `<em class="chip topic">${TOPIC_NAMES[q.phrase.t]}</em> Скажите по-азербайджански`}</div>
           <div class="word sent">${esc(sent.ru)}</div>
         </div>
@@ -2002,21 +2279,37 @@
     const c = counts();
     const st = streak();
     const unit = session.unit ? uById.get(session.unit) : null;
-    const more = unit ? 0 : session.topic ? buildPhraseQueue(session.topic, 8).length : buildWordQueue(null, WORDS_PER_SESSION).length;
+    const node = session.node ? findNode(session.node) : null;
+    const more = unit || node ? 0 : session.topic ? buildPhraseQueue(session.topic, 8).length : buildWordQueue(null, WORDS_PER_SESSION).length;
     const left = Math.max(0, S.settings.dailyGoal - dayStat(today()).a);
+    let title = session.completed ? 'Тренировка завершена' : 'Тренировка прервана';
     let unitLine = '', unitBtns = '';
-    if (unit) {
-      const info = unitInfo(unit);
-      // пока блок не пройден — следующий урок из него же, потом дальше по курсу
-      const next = info.complete ? currentUnit() : unit;
-      unitLine = `<p class="unit-line"><b>${esc(unit.title)}</b><br><span class="muted">${unitProgressText(unit, info)}</span></p>`;
-      unitBtns = `${next ? `<button class="btn primary big" data-act="ustart" data-u="${next.id}">${next === unit ? 'Следующий урок' : `Дальше: ${esc(next.title)}`}</button>` : ''}
-        <button class="btn" data-act="go" data-view="units">К урокам</button>`;
+    if (node) {
+      const info = pathInfo();
+      const stage = info.stages.find((x) => x.st === node.stage);
+      const idx = info.stages.indexOf(stage) + 1;
+      const stageNow = !!stage && stage.complete && !session.stageDone && session.completed;
+      const DONE = { unit: 'Урок пройден', sent: 'Предложения собраны', story: 'История прочитана', check: 'Проверка пройдена' };
+      title = !session.completed ? 'Шаг прерван'
+        : !session.passed ? 'Проверка не пройдена'
+          : stageNow ? `Этап ${idx} пройден!` : DONE[node.kind];
+      const note = session.completed && !session.passed
+        ? `<br><span class="muted">Нужно ${Math.round(CHECK_PASS * 100)}% верных ответов — повторите шаги этапа и попробуйте ещё раз.</span>` : '';
+      unitLine = stage ? `<div class="sum-stage">
+          <div class="sum-stage-head"><b>Этап ${idx} · ${esc(stage.st.title)}</b><span class="muted">${stage.done} из ${stage.nodes.length} шагов</span></div>
+          <div class="bar"><i style="width:${Math.round((stage.done / stage.nodes.length) * 100)}%"></i></div>
+          <p class="unit-line"><span>${esc(node.title)}</span>${unit ? `<br><span class="muted">${unitProgressText(unit, unitInfo(unit))}</span>` : ''}${note}</p>
+        </div>` : '';
+      // дальше — тот же блок, пока он не пройден, иначе следующий шаг по дорожке
+      const next = !node.done ? node : info.current;
+      unitBtns = next ? `<button class="btn primary big" data-act="nstart" data-n="${next.id}">${next === node
+        ? (node.kind === 'unit' ? 'Следующий урок' : 'Попробовать ещё раз') : `Дальше: ${esc(next.title)}`}</button>` : '';
     }
     $app.innerHTML = `
-      <div class="summary">
+      <div class="summary${session.completed && session.passed ? '' : ' dim'}">
         <div class="big-check">${ICONS.check}</div>
-        <h2>${unit ? (session.completed ? 'Урок пройден' : 'Урок прерван') : 'Тренировка завершена'}</h2>
+        <h2>${title}</h2>
+        ${session.xp ? `<div class="xp-gain">${ICONS.bolt}<b>+${session.xp}</b> очков опыта</div>` : ''}
         ${unitLine}
         <div class="stats">
           <div><b>${session.answered}</b><span>${plural(session.answered, 'ответ', 'ответа', 'ответов')}</span></div>
@@ -2116,47 +2409,63 @@
 
   let unitUi = { id: null, limit: 60 };
 
-  // карточка на главной: следующий урок по курсу
-  function courseCard() {
-    const u = currentUnit();
-    if (!u) return '';
-    const list = visibleUnits();
-    const info = unitInfo(u);
-    return `<section class="card course">
-        <div class="course-head"><span class="muted small">Уроки · блок ${list.indexOf(u) + 1} из ${list.length}</span>
-          <button class="link" data-act="go" data-view="units">Все блоки</button></div>
-        <div class="course-title"><b>${esc(u.title)}</b><span class="muted">${esc(u.sub)}</span></div>
-        <div class="bar thin"><i style="width:${Math.round(info.pct * 100)}%"></i></div>
-        <button class="btn wide" data-act="ustart" data-u="${u.id}">${lessonLabel(info)}</button>
-      </section>`;
+  // какие этапы развёрнуты на главной: по умолчанию только текущий
+  const pathUi = { open: {} };
+  const NODE_ICONS = { s: 'words', g: 'bricks', sent: 'tiles', story: 'story', check: 'flag' };
+
+  function nodeStartLabel(node) {
+    if (node.kind === 'unit') return node.done ? 'Повторить' : `Начать урок ${node.n + 1} из ${node.need}`;
+    if (node.kind === 'story') return node.done ? 'Перечитать' : 'Читать историю';
+    if (node.kind === 'check') return node.done ? 'Пройти ещё раз' : 'Пройти проверку';
+    return node.done ? 'Ещё раз' : 'Начать';
   }
 
-  function renderUnits() {
-    const list = visibleUnits();
-    const cur = currentUnit();
-    const rows = list.map((u, i) => {
-      const info = unitInfo(u);
-      return `<li class="unit ${u.kind}${info.complete ? ' done' : ''}${cur === u ? ' cur' : ''}" data-act="unit" data-u="${u.id}">
-        <span class="u-ico">${info.complete ? ICONS.check : i + 1}</span>
-        <div class="u-main">
-          <b>${esc(u.title)}</b>
-          <span class="muted">${u.kind === 'g' ? 'грамматика' : 'слова'} · ${esc(u.sub)}</span>
-          <div class="bar thin"><i style="width:${Math.round(info.pct * 100)}%"></i></div>
-        </div>
-        <span class="u-n muted">${u.kind === 's' ? `${info.seen}/${info.total}` : `${info.done}/${info.lessons}`}</span>
-      </li>`;
-    }).join('');
-    $app.innerHTML = `
-      <header class="top"><h1 class="page">Уроки <span class="muted">${list.length}</span></h1></header>
-      <p class="hint units-hint muted">Блоки идут как в учебнике: тема со словами, затем грамматика. Проходить можно в любом порядке.</p>
-      <ol class="units">${rows}</ol>
-      ${tabbar('units')}`;
+  /*
+   * Дорожка курса: этапы один под другим, в каждом — шаги. Пройденные шаги отмечены,
+   * текущий выделен и с кнопкой. Свернуть или развернуть этап — нажатием на заголовок.
+   */
+  function pathHtml() {
+    const info = pathInfo();
+    if (!info.stages.length) return '';
+    const curStage = info.current ? info.current.stage : null;
+    const total = info.stages.reduce((a, x) => a + x.nodes.length, 0);
+    const doneAll = info.stages.reduce((a, x) => a + x.done, 0);
+    return `<div class="path">
+      <div class="path-head"><b>Курс</b><span class="muted">пройдено шагов: ${doneAll} из ${total}</span></div>
+      <div class="bar thin path-bar"><i style="width:${Math.round((doneAll / total) * 100)}%"></i></div>
+      ${info.stages.map((x, k) => {
+      const st = x.st;
+      const isCur = st === curStage;
+      const open = pathUi.open[st.id] != null ? pathUi.open[st.id] : isCur;
+      const nodes = !open ? '' : `<ol class="nodes">${x.nodes.map((n) => {
+        const cur = n === info.current;
+        const icon = n.done ? ICONS.check : ICONS[NODE_ICONS[n.kind === 'unit' ? n.unit.kind : n.kind]];
+        return `<li class="node n-${n.kind}${n.done ? ' done' : ''}${cur ? ' cur' : ''}">
+          <button class="node-row" data-act="node" data-n="${n.id}">
+            <span class="n-ico">${icon}</span>
+            <span class="n-main"><b>${esc(n.title)}</b><span class="muted">${esc(n.sub)}</span></span>
+            ${n.kind === 'unit' && !n.done ? `<span class="n-prog muted">${n.n}/${n.need}</span>` : ''}
+          </button>
+          ${cur ? `<button class="btn primary big node-go" data-act="nstart" data-n="${n.id}">${nodeStartLabel(n)}</button>` : ''}
+        </li>`;
+      }).join('')}</ol>`;
+      return `<section class="stage${x.complete ? ' done' : ''}${isCur ? ' cur' : ''}${open ? ' open' : ''}">
+        <button class="stage-head" data-act="stoggle" data-s="${st.id}" aria-expanded="${open}">
+          <span class="stage-num">${x.complete ? ICONS.check : k + 1}</span>
+          <span class="stage-main"><span class="stage-kicker">Этап ${k + 1}${x.complete ? ' · пройден' : isCur ? ' · сейчас' : ''}</span>
+            <b>${esc(st.title)}</b><span class="stage-sub">${esc(st.sub)}</span></span>
+          <span class="stage-count">${x.done}/${x.nodes.length}</span>
+        </button>
+        <div class="bar thin stage-bar"><i style="width:${Math.round((x.done / x.nodes.length) * 100)}%"></i></div>
+        ${nodes}
+      </section>`;
+    }).join('')}</div>`;
   }
 
   // страница блока: прогресс, шпаргалка и материал, из которого собираются уроки
   function renderUnit() {
     const u = uById.get(unitUi.id);
-    if (!u) { view = 'units'; return renderUnits(); }
+    if (!u) { view = 'home'; return renderHome(); }
     const info = unitInfo(u);
     let material = '';
     if (u.kind === 's') {
@@ -2176,7 +2485,7 @@
     }
     $app.innerHTML = `
       <header class="top back">
-        <button class="icon" data-act="go" data-view="units" aria-label="К списку уроков">${ICONS.back}</button>
+        <button class="icon" data-act="go" data-view="home" aria-label="К этапам">${ICONS.back}</button>
         <h1 class="page">${esc(u.title)}</h1>
       </header>
       <section class="card unit-card">
@@ -2187,7 +2496,7 @@
       </section>
       ${u.guide ? `<section class="card guide"><h3>Шпаргалка</h3>${guideHtml(u)}</section>` : ''}
       ${material}
-      ${tabbar('units')}`;
+      ${tabbar('home')}`;
   }
 
   // выбор грамматической темы; в списке — темы, которые есть на этом уровне, с количеством
@@ -2314,7 +2623,6 @@
     if (view === 'words') return renderWords();
     if (view === 'settings') return renderSettings();
     if (view === 'phrases') return renderPhrases();
-    if (view === 'units') return renderUnits();
     if (view === 'unit') return renderUnit();
     view = 'home';
     renderHome();
@@ -2361,6 +2669,29 @@
     ustart(el) { const u = uById.get(el.dataset.u); if (u) startLesson(u); },
     umore() { unitUi.limit += 200; render(); },
     pair(el) { pairPick(el.dataset.side, +el.dataset.i); },
+    // шаг дорожки: блок открывает свою страницу, остальные шаги запускаются сразу
+    node(el) {
+      const n = findNode(el.dataset.n);
+      if (!n) return;
+      if (n.kind === 'unit') { unitUi = { id: n.unit.id, limit: 60 }; view = 'unit'; render(); window.scrollTo(0, 0); } else startNode(n);
+    },
+    nstart(el) { startNode(findNode(el.dataset.n)); },
+    stoggle(el) {
+      const id = el.dataset.s;
+      const cur = pathInfo().current;
+      const open = pathUi.open[id] != null ? pathUi.open[id] : !!cur && cur.stage.id === id;
+      pathUi.open[id] = !open;
+      render();
+    },
+    // перевод реплики в истории
+    sline(el) {
+      if (!q || q.kind !== 'story') return;
+      const i = +el.dataset.i;
+      if (session.storyOpen.has(i)) session.storyOpen.delete(i); else session.storyOpen.add(i);
+      const y = window.scrollY;
+      render();
+      window.scrollTo(0, y);
+    },
     sync() { sync({ silent: false }); },
     pick(el) { answer(+el.dataset.i); },
     idk() { answer(-1); },
@@ -2373,7 +2704,7 @@
     'clear-sent'() { if (q && q.kind === 'sent' && !q.result) { q.chosen = []; render(); } },
     quit() {
       if (session && session.answered) { view = 'summary'; q = null; }
-      else { view = session && session.unit ? 'units' : 'home'; session = null; }
+      else { view = 'home'; session = null; }
       render();
     },
     fix() { if (q && q.kind === 'word') openFix(q.card.id); },
@@ -2444,6 +2775,8 @@
       S.sprogress = {};
       S.pprogress = {};
       S.units = {};
+      S.path = {};
+      S.xp = 0;
       S.drillStats = {};
       S.exSeen = {};
       S.days = {};
@@ -2536,6 +2869,12 @@
   /* ---------- запуск ---------- */
 
   (async function boot() {
+    // очки опыта тем, кто уже занимался: за пройденные уроки и верные ответы
+    if (S.xp == null) {
+      const lessons = Object.values(S.units).reduce((a, u) => a + (u.n || 0), 0);
+      const correct = Object.values(S.days).reduce((a, d) => a + (d.c || 0), 0);
+      S.xp = lessons * 10 + Math.round(correct / 4);
+    }
     rebuild();
     render();
     await Promise.all([loadPdf(), loadFixes(), loadExamples(), loadMeta(), loadPhrasesAndDrills(), loadCourse()]);
@@ -2561,6 +2900,9 @@
     distractors: pickDistractors,
     units: () => UNITS.map((u) => Object.assign({ id: u.id, words: unitWords(u).length, sents: unitSents(u).length }, unitInfo(u))),
     lesson: (id) => buildUnitLesson(uById.get(id)),
+    path: () => pathInfo(),
+    stories: () => STORIES,
+    startNode: (id) => startNode(findNode(id)),
     example: (c) => exampleFor(c),
     search: (az, lang) => searchSources(ALL.find((c) => c.az === az && (!lang || c.lang === lang))),
   };

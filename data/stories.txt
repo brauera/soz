@@ -1,0 +1,180 @@
+# st1 | Tanış olaq | Давай познакомимся
+-: Bu gün ilk dərsdir. | Сегодня первое занятие.
+Anar: Salam! Tanış olaq. Mən Anaram. | Привет! Давай познакомимся. Я Анар.
+Leyla: Salam, Anar. Mənim adım Leyladır. | Привет, Анар. Меня зовут Лейла.
+_ Anar: Çox şadam! Mən tələbəyəm. Sən də [tələbəsən]? | Очень рад! Я студент. Ты тоже студентка? | tələbəyəm | tələbədir | tələbəsiniz
+_ Leyla: Xeyr, mən tələbə [deyiləm]. | Нет, я не студентка. | deyilsən | deyilik | yoxdur
+? Кто Анар? | студент | учитель | врач | водитель
+Anar: Mənim ailəm böyükdür. İki qardaşım var. | У меня большая семья. У меня два брата.
+_ Leyla: Mənim qardaşım [yoxdur]. Bir bacım var. | У меня нет брата. Есть одна сестра. | yoxam | yoxsan | xeyr
+? Кто есть у Лейлы? | одна сестра | два брата | один брат | две сестры
+Anar: Atam həkimdir, anam müəllimdir. | Мой папа врач, а мама учительница.
+? Кем работает мама Анара? | учительницей | врачом | официанткой | водителем
+Leyla: Mən də müəlliməm. | Я тоже учительница.
+Anar: Necə? Sən müəllimsən? | Как? Ты учительница?
+Leyla: Bəli, Anar. Mən yeni müəlliməm. | Да, Анар. Я новая учительница.
+Anar: Bağışlayın, Leyla xanım! Necəsiniz? | Извините, Лейла-ханум! Как вы поживаете?
+Leyla: Eybi yoxdur. Yaxşıyam, sağ ol. | Ничего страшного. У меня всё хорошо, спасибо.
+? Кем оказалась Лейла? | новой учительницей | студенткой | сестрой Анара | врачом
+
+# st2 | İki dost | Двое друзей
+_ -: Bu, Nigardır. Kamran onun [dostudur]. | Это Нигяр. Кямран — её друг. | dostumdur | dostundur | dostdur
+Nigar: Kamran, menyu səndədir? | Кямран, меню у тебя?
+Kamran: Bəli. Burada şorbalar, salatlar, kabablar var. | Да. Здесь есть супы, салаты, шашлыки.
+? Что есть в меню? | супы, салаты, шашлыки | только чай и кофе | рыба и плов | фрукты и сыр
+Nigar: Bəs kabab neçəyədir? | А сколько стоит шашлык?
+_ Kamran: Kabab on [manatdır]. Dolma altı manatdır, çay iki manatdır. | Шашлык стоит десять манатов. Долма — шесть манатов, чай — два маната. | manatlar | manatım | manatsan
+? Сколько стоит долма? | 6 манатов | 10 манатов | 8 манатов | 16 манатов
+Nigar: Bir dolma, bir kabab, iki çay. | Одна долма, один шашлык, два чая.
+Kamran: Bu çay kimindir? | Чей это чай?
+_ Nigar: Mənimdir. Sənin [çayın] budur. | Мой. Твой чай — вот этот. | çayım | çayı | çaylar
+? Кому принадлежит чай, о котором спросил Кямран? | Нигяр | самому Кямрану | официанту | маме
+Kamran: Hesab iyirmi manatdır. Məndə on manat var. | Счёт — двадцать манатов. У меня есть десять манатов.
+Nigar: Məndə də on manat var. Bəsdir! | У меня тоже есть десять манатов. Этого хватит!
+? Сколько денег у друзей вместе? | 20 манатов | 10 манатов | 16 манатов | 30 манатов
+Kamran: İndi pulumuz yoxdur, amma toxuq! | Теперь у нас нет денег, зато мы сыты!
+Nigar: Eybi yoxdur. Nuş olsun, dostum! | Ничего страшного. На здоровье, друг мой!
+
+# st3 | Taksidə | В такси
+-: Hava limanı. Günay taksidədir. | Аэропорт. Гюнай в такси.
+_ Elçin: Salam! [Bakıya] xoş gəldiniz! | Здравствуйте! Добро пожаловать в Баку! | Bakıda | Bakıdan | Bakı
+Günay: Sağ olun, amma mən Bakıda yaşayıram. | Спасибо, но я живу в Баку.
+Elçin: Bəs haradan gəlirsiniz? | А откуда вы едете?
+_ Günay: Mən [İstanbuldan] evə gəlirəm. | Я еду домой из Стамбула. | İstanbula | İstanbulda | İstanbul
+? Откуда возвращается Гюнай? | из Стамбула | из Гянджи | из центра | из больницы
+Elçin: Yaxşı. Eviniz haradadır? | Хорошо. Где ваш дом?
+Günay: Mərkəzdə, Nizami küçəsində. | В центре, на улице Низами.
+? Где находится дом Гюнай? | в центре | у аэропорта | в Стамбуле | возле школы
+Elçin: Mən də Nizami küçəsində yaşayıram! | Я тоже живу на улице Низами!
+Günay: Doğrudan? Bizim binada aptek var. | Правда? В нашем здании есть аптека.
+Elçin: Mən də o binada yaşayıram, beşinci mərtəbədə! | Я тоже живу в том здании, на пятом этаже!
+_ Günay: Mən ikinci [mərtəbədə] yaşayıram. Biz qonşuyuq! | Я живу на втором этаже. Мы соседи! | mərtəbəyə | mərtəbədən | mərtəbə
+? На каком этаже живёт Эльчин? | на пятом | на втором | на первом | на третьем
+Elçin: Evə gedirik! Qonşuya taksi pulsuzdur. | Едем домой! Для соседки такси бесплатно.
+? Сколько стоит такси для Гюнай? | бесплатно | 10 манатов | 20 манатов | 5 манатов
+
+# st4 | Bazar günü | Воскресенье
+-: Səhərdir. Saat yeddidir. | Утро. Семь часов.
+Aysel: Rəşad, sən hara gedirsən? | Рашад, куда ты идёшь?
+Rəşad: İşə gedirəm. İş saat səkkizdə başlayır. | Иду на работу. Работа начинается в восемь часов.
+? Во сколько начинается работа? | в восемь | в семь | в девять | в десять
+_ Aysel: Amma bu gün bazar günüdür. Sən bu gün [işləmirsən]! | Но сегодня воскресенье. Ты сегодня не работаешь! | işləmirəm | işləmir | işləmirik
+Rəşad: Doğrudan? Əla! Onda nə edirik? | Правда? Отлично! Тогда что делаем?
+Aysel: Bazar günü biz bazara gedirik. | В воскресенье мы ходим на рынок.
+? Куда они идут в воскресенье? | на рынок | на работу | в кино | в парк
+-: Saat doqquzda onlar bazara gəlirlər. | В девять часов они приходят на рынок.
+Rəşad: Burada pomidor üç manatdır. Bahadır! | Здесь помидоры по три маната. Дорого!
+_ Aysel: Xeyr, pomidor baha [deyil]. İki kilo alırıq. | Нет, помидоры не дорогие. Берём два кило. | yoxdur | deyiləm | deyilsən
+_ Rəşad: Mən kartla [ödəyirəm]. Nağd pulum yoxdur. | Я плачу картой. Наличных у меня нет. | ödəyirsən | ödəyir | ödəyirik
+Aysel: Bazarda kartla ödəmirlər. Məndə nağd pul var. | На рынке картой не платят. У меня есть наличные.
+? Чем платят на рынке? | наличными | картой | долларами | ничем
+Rəşad: Sağ ol! Bəs sonra? Evə gedirik? | Спасибо! А потом? Идём домой?
+Aysel: Bəli. Mən dincəlirəm, sən yemək bişirirsən! | Да. Я отдыхаю, а ты готовишь еду!
+? Кто сегодня готовит еду? | Рашад | Айсель | мама | никто
+
+# st5 | Dünən nə oldu? | Что случилось вчера?
+Səbinə: Tural, dünən işə gəlmədin. Nə oldu? | Турал, вчера ты не пришёл на работу. Что случилось?
+Tural: Xəstələndim. Başım ağrıdı, hərarətim qalxdı. | Я заболел. Болела голова, поднялась температура.
+? Почему Турал вчера не пришёл на работу? | заболел | был в отпуске | сдавал экзамен | уехал в Гянджу
+Səbinə: Sən həkimə getdin? | Ты ходил к врачу?
+Tural: Getdim. Həkim mənə resept yazdı. | Ходил. Врач выписал мне рецепт.
+_ Səbinə: Bəs [dərmanı] aldın? | А лекарство купил? | dərmana | dərmanda | dərmanım
+_ Tural: Aldım. Aptek [evimin] yanındadır. | Купил. Аптека рядом с моим домом. | evim | evimə | evimdə
+? Где находится аптека? | рядом с домом Турала | рядом с офисом | в больнице | в центре города
+Səbinə: Dünən müdir səni soruşdu. Biz çox işlədik. | Вчера директор спрашивал о тебе. Мы много работали.
+? Кто спрашивал о Турале? | директор | врач | медсестра | водитель
+Tural: Bilirəm. Müdirin mesajını oxudum. | Знаю. Я прочитал сообщение директора.
+Səbinə: Niyə bu gün işə gəldin? Sən hələ xəstəsən! | Почему ты сегодня пришёл на работу? Ты ещё болен!
+Tural: Çünki evdə internet yoxdur! | Потому что дома нет интернета!
+? Почему Турал сегодня пришёл на работу? | дома нет интернета | он уже здоров | его позвала Сабина | у него экзамен
+_ -: Səbinə güldü və Turala isti çay [gətirdi]. | Сабина засмеялась и принесла Туралу горячий чай. | gətirdim | gətirdin | gətirdik
+Tural: Çox sağ ol! Sən çox yaxşı həmkarsan. | Большое спасибо! Ты очень хорошая коллега.
+
+# st6 | Gölə nə vaxt gedəcəyik? | Когда мы поедем на озеро?
+Anar: Leyla, həftə sonu nə edəcəksən? | Лейла, что ты будешь делать на выходных?
+Leyla: Hələ bilmirəm. Bəs sən? | Пока не знаю. А ты?
+Anar: Biz dostlarla gölə gedəcəyik. | Мы с друзьями поедем на озеро.
+? Куда собирается Анар с друзьями? | на озеро | на море | в музей | в ресторан
+Leyla: Hansı gölə? Nə vaxt gedəcəksiniz? | На какое озеро? Когда вы поедете?
+_ Anar: Göygölə, şənbə günü səhər. Sən də [gələcəksən]? | На Гёйгёль, в субботу утром. Ты тоже поедешь? | gələcəyəm | gələcək | gələcəyik
+Leyla: Çox istəyirəm, amma bir az narahatam. | Очень хочу, но немного беспокоюсь.
+_ Anar: Sən [niyə] narahatsan, Leyla? | Почему ты беспокоишься, Лейла? | kim | hara | neçə
+Leyla: Çünki şənbə günü güclü yağış yağacaq. | Потому что в субботу пойдёт сильный дождь.
+? Почему Лейла беспокоится? | в субботу будет дождь | у неё нет времени | озеро очень далеко | она заболела
+Anar: Narahat olma! Bəs bazar günü hava necə olacaq? | Не беспокойся! А какая погода будет в воскресенье?
+Leyla: Bazar günü hava günəşli və isti olacaq. | В воскресенье будет солнечно и тепло.
+? Какая погода будет в воскресенье? | солнечная и тёплая | дождливая | холодная и облачная | туманная
+_ Anar: Onda biz gölə bazar günü [gedəcəyik]! | Тогда мы поедем на озеро в воскресенье! | gedəcəyəm | gedəcəksən | gedəcəklər
+Leyla: Əla! İndi kefim çox yaxşıdır. | Отлично! Теперь у меня очень хорошее настроение.
+? Когда друзья поедут на озеро? | в воскресенье | в субботу | сегодня вечером | в понедельник
+
+# st7 | Qonaqlar gəlir! | К нам идут гости!
+Nigar: Elçin, axşam qonaqlar gələcək. Evi təmizləməliyik! | Эльчин, вечером придут гости. Мы должны убраться в доме!
+Elçin: Əlbəttə, kömək edə bilərəm. Mən nə edim? | Конечно, я могу помочь. Что мне сделать?
+_ Nigar: Sən masanı [sil], mən salat hazırlayım. | Ты вытри стол, а я приготовлю салат. | silin | silsin | silək
+? Что должен сделать Эльчин? | вытереть стол | приготовить салат | купить хлеб | позвонить гостям
+Elçin: Oldu. Olar, sonra bir az dincəlim? | Ладно. Можно, я потом немного отдохну?
+Nigar: Yox, hələ çay hazırlamaq lazımdır. | Нет, ещё нужно приготовить чай.
+Elçin: Qoy çayı Aysel hazırlasın, o tez gələcək. | Пусть чай приготовит Айсель, она придёт рано.
+? Кто, по мнению Эльчина, должен приготовить чай? | Айсель | Нигяр | сам Эльчин | гости
+_ Nigar: Yaxşı. İstəyirəm ki, sən axşam gitara [çalasan]. | Хорошо. Я хочу, чтобы вечером ты сыграл на гитаре. | çalsın | çalaq | çalım
+Elçin: Gitara? Mən yaxşı çala bilmirəm! | На гитаре? Я не умею хорошо играть!
+? Что Эльчин не умеет делать хорошо? | играть на гитаре | убирать дом | вытирать стол | готовить чай
+Nigar: Onda mahnı oxu. Gərək qonaqlar əylənsinlər! | Тогда спой. Надо, чтобы гости веселились!
+_ Elçin: Yox! Mahnı oxumaq istəmirəm. Qoy mən bütün evi [təmizləyim]! | Нет! Я не хочу петь. Позволь, я лучше уберу весь дом! | təmizləsin | təmizləyək | təmizləyəsən
+Nigar: Utanma! Gəl, mahnını birlikdə oxuyaq. | Не стесняйся! Давай споём песню вместе.
+-: Axşam ev təmiz idi. Elçin qonaqlarla birlikdə mahnı oxudu. | Вечером в доме было чисто. Эльчин пел вместе с гостями.
+? Что Эльчин делал вечером? | пел вместе с гостями | играл на гитаре | готовил чай | отдыхал один
+
+# st8 | Hansı ev daha yaxşıdır? | Какой дом лучше?
+Rəşad: Günay, bu gün işdən sonra iki evə baxdım. | Гюнай, сегодня после работы я посмотрел два дома.
+Günay: Hansı daha yaxşıdır? Onlar haqqında danış. | Какой лучше? Расскажи о них.
+Rəşad: Birinci ev yenidir və mərkəzdədir, ona görə bahadır. | Первый дом новый и в центре, поэтому дорогой.
+? Почему первый дом дорогой? | он новый и в центре | он очень большой | рядом есть парк | там красивый балкон
+Günay: Bəs ikinci ev necədir? | А второй дом какой?
+_ Rəşad: İkinci ev [birincidən] daha ucuzdur, həm də rahatdır. | Второй дом дешевле первого, к тому же удобный. | birincidə | birinciyə | birincini
+? Какой дом дешевле? | второй | первый | тот, что в центре | оба стоят одинаково
+Günay: Yaxşı. Bəs o, işdən uzaqdır? | Хорошо. А он далеко от работы?
+_ Rəşad: Hə, işə [qədər] avtobusla qırx dəqiqədir. | Да, до работы сорок минут на автобусе. | üçün | haqqında | sonra
+? Сколько ехать от второго дома до работы? | сорок минут | десять минут | два часа | четыре минуты
+Günay: Uzaqdır! Mənim üçün ən vacib şey vaxtdır. | Далеко! Для меня самое важное — время.
+Rəşad: Düzdür. Amma ikinci ev böyük parkın yanındadır. | Верно. Но второй дом рядом с большим парком.
+_ Günay: Park? Onda itimiz üçün [ən] yaxşı ev budur! | Парк? Тогда для нашей собаки это самый лучший дом! | kimi | qədər | çünki
+Rəşad: Deməli, evi itə görə seçirik? | Значит, мы выбираем дом из-за собаки?
+Günay: Əlbəttə! Çünki o da bizim kimi parkda gəzməyi sevir. | Конечно! Потому что она, как и мы, любит гулять в парке.
+? Из-за кого они выбирают второй дом? | из-за собаки | из-за соседей | из-за начальника | из-за детей
+
+# st9 | İtmiş çanta | Потерянная сумка
+-: Aysel evə gələndə gördü ki, çantası yoxdur. | Когда Айсель пришла домой, она увидела, что сумки нет.
+_ Aysel: Kamran, mən çantamı [itirmişəm]! | Кямран, я потеряла сумку! | itirmisən | itirib | itirmişik
+Kamran: Sakit ol. Onu axırıncı dəfə harada görmüsən? | Успокойся. Где ты видела её в последний раз?
+Aysel: Taksidə. Çantamı götürmədən maşından düşüb getdim. | В такси. Я вышла из машины и ушла, не взяв сумку.
+? Где Айсель оставила сумку? | в такси | в магазине | на работе | в автобусе
+_ Kamran: Narahat olma. Sürücü çantanı [görsə], geri gətirəcək. | Не волнуйся. Если водитель увидит сумку, он привезёт её обратно. | görsəm | görsən | görmək
+Aysel: Bəs əgər gətirməsə? İçində pasportum var! | А если не привезёт? В ней мой паспорт!
+? Что лежит в сумке Айсель? | паспорт | телефон | словарь | лекарство
+_ -: Bu vaxt qapının zəngi çalındı. [Gələn] adam taksi sürücüsü idi. | В это время позвонили в дверь. Человек, который пришёл, был водителем такси. | Gəldi | Gəlib | Gəlsə
+? Кто пришёл? | водитель такси | полицейский | сосед | курьер
+-: O, maşında tapdığı çantanı gülümsəyərək Ayselə verdi. | Он с улыбкой отдал Айсель сумку, которую нашёл в машине.
+Aysel: Çox sağ olun! Siz olmasaydınız, nə edərdim? | Большое спасибо! Что бы я делала, если бы не вы?
+Kamran: Görürsən, çantan tapılıb! Yaxşı insanlar çoxdur. | Видишь, твоя сумка нашлась! Хороших людей много.
+Aysel: Sabah çantaya telefon nömrəmi yazdıracağam! | Завтра попрошу написать на сумке мой номер телефона!
+? Что Айсель сделает завтра? | попросит написать номер на сумке | купит новую сумку | поедет на такси | получит новый паспорт
+
+# st10 | Dama-dama göl olar | Капля по капле — и будет озеро
+Kamran: Leyla, eşitmişəm ki, italyan dilini öyrənirsən. | Лейла, я слышал, что ты учишь итальянский язык.
+Leyla: Hə, altı aydır öyrənirəm, amma səviyyəm hələ zəifdir. | Да, учу уже шесть месяцев, но мой уровень пока слабый.
+? Сколько времени Лейла учит итальянский? | шесть месяцев | шесть лет | две недели | один год
+Kamran: Fikir vermə! Dama-dama göl olar. | Не обращай внимания! Капля по капле — и будет озеро.
+Leyla: Danışanda çox səhv edirəm, ona görə utanıram. | Когда я говорю, делаю много ошибок, поэтому стесняюсь.
+_ Kamran: Səhv [etmədən] dil öyrənmək mümkün deyil. | Выучить язык, не делая ошибок, невозможно. | etmədi | etmir | etmək
+Leyla: Düz deyirsən. Bəs sən mənim yerimdə nə edərdin? | Ты прав. А что бы ты делал на моём месте?
+_ Kamran: Sənin yerində [olsaydım], hər gün italyanca filmlərə baxardım. | На твоём месте я бы каждый день смотрел фильмы на итальянском. | oldum | olacağam | olmuşam
+? Что советует Кямран? | смотреть фильмы на итальянском | меньше говорить | учить другой язык | читать словарь
+Leyla: Yaxşı fikirdir! Bilirsən, həyatda məqsədim nədir? | Хорошая идея! Знаешь, какая у меня цель в жизни?
+Kamran: Yox, bilmirəm. İtaliyada yaşamaq istəyirsən? | Нет, не знаю. Хочешь жить в Италии?
+_ Leyla: Yox. Mənim arzum Bakıda kiçik italyan restoranı [açmaqdır]. | Нет. Моя мечта — открыть в Баку маленький итальянский ресторан. | açıram | açdım | açacağam
+? О чём мечтает Лейла? | открыть ресторан в Баку | жить в Италии | стать учителем итальянского | купить квартиру
+Kamran: Əla məqsəddir! Allah qoysa, hər şey alınacaq. | Отличная цель! Даст бог, всё получится.
+Leyla: Sağ ol! Restoran açılanda ilk qonağım sən olacaqsan. | Спасибо! Когда ресторан откроется, моим первым гостем будешь ты.
+? Кто будет первым гостем ресторана? | Кямран | мама Лейлы | учитель итальянского | итальянские туристы
