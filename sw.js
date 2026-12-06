@@ -1,6 +1,6 @@
 // Кеширует оболочку приложения, чтобы тренажёр открывался без интернета.
 // При изменении любого файла приложения увеличьте номер версии.
-const VERSION = 'soz-v13';
+const VERSION = 'soz-v14';
 const ASSETS = [
   './',
   './styles.css',
@@ -13,6 +13,7 @@ const ASSETS = [
   './data/word-topics.json',
   './data/base.json',
   './data/stories.txt',
+  './data/base-sents.txt',
   './data/konspekt-pdf.txt',
   './data/sentences-fixes.json',
   './data/examples.json',

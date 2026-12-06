@@ -92,6 +92,9 @@
   // истории для этапов курса: id → { title, titleRu, steps }
   const STORIES_URL = 'data/stories.txt';
   let STORIES = new Map();
+  // простые предложения носителей языка для первых уроков: [{ az, ru, src }]
+  const BASE_SENTS_URL = 'data/base-sents.txt';
+  let BASE_SENTS = [];
   const TOPIC_NAMES = { shop: 'Магазин', taxi: 'Такси', courier: 'Курьер' };
   let EXAMPLES = null;
   try { docText = localStorage.getItem(KEY_DOC); } catch (e) { /* нет доступа */ }
@@ -172,7 +175,8 @@
       have.add(id);
       const first = b.ru.split(/[,;]/)[0].trim();
       const card = {
-        id, az, gloss: b.ru, alts: [], meanings, lang: 'ru', src: 'base', line: i,
+        // названия стран остаются с заглавной буквы
+        id, az: /^[A-ZƏĞİÖÜŞÇ]/.test(b.az) ? b.az : az, gloss: b.ru, alts: [], meanings, lang: 'ru', src: 'base', line: i,
         type: /(maq|mək)$/.test(az) ? 'verb' : az.split(/\s+/).length >= 3 ? 'phrase' : /(ый|ий|ой)$/.test(first) ? 'adj' : 'word',
         examples: [], notes: [], origin: 'base', topic: b.t, baseEx: b.ex || null,
       };
@@ -203,6 +207,19 @@
       else Object.assign(s, AzGrammar.classify(s.az));
       if (!sents.has(s.id)) sents.set(s.id, s);
     }
+    // базовые предложения — после конспекта: совпавшее с ним по тексту не дублируем
+    const have = new Set([...sents.values()].map((s) => fold(s.az).replace(/[^a-z0-9]+/g, ' ').trim()));
+    BASE_SENTS.forEach((b, i) => {
+      const key = fold(b.az).replace(/[^a-z0-9]+/g, ' ').trim();
+      if (have.has(key)) return;
+      have.add(key);
+      // units — блоки курса, размеченные при вычитке: для базовых предложений они точнее догадки по окончаниям
+      const s = { id: 'sb' + AzParser.util.hashKey(key), az: b.az, ru: b.ru, origin: 'base', line: i, checked: true, src: b.src, units: b.units };
+      // тема для списка — по окончаниям, уровень — по длине: до пяти слов — лёгкое
+      s.topic = AzGrammar.classify(s.az).topic;
+      s.level = AzGrammar.tokens(s.az).length <= 5 ? 1 : 2;
+      sents.set(s.id, s);
+    });
     SENTS = [...sents.values()];
     sById = new Map(SENTS.map((s) => [s.id, s]));
     // примеры к словам вычитаны — их слова тоже идут в словарь лишних плиток и имён собственных
@@ -218,7 +235,8 @@
       (S.settings.includeEn || c.lang === 'ru') &&
       (S.settings.includePdf || c.origin !== 'pdf') &&
       (S.settings.includeBase || c.origin !== 'base'));
-    SACTIVE = SENTS.filter((s) => !S.shidden[s.id] && (S.settings.includePdf || s.origin !== 'pdf'));
+    SACTIVE = SENTS.filter((s) => !S.shidden[s.id] && (S.settings.includePdf || s.origin !== 'pdf') &&
+      (S.settings.includeBase || s.origin !== 'base'));
     unitCache.clear();
   }
 
@@ -432,6 +450,15 @@
       const res = await fetch(STORIES_URL);
       if (res.ok) STORIES = parseStories(await res.text());
     } catch (e) { /* без историй этапы обходятся остальными шагами */ }
+    try {
+      // строки «азербайджанское | перевод | источник | блоки курса»; # — комментарий
+      const res = await fetch(BASE_SENTS_URL);
+      if (res.ok) {
+        BASE_SENTS = (await res.text()).split('\n').map((l) => l.trim()).filter((l) => l && l[0] !== '#')
+          .map((l) => l.split(/\s+\|\s*/)).filter((f) => f.length >= 2 && f[0] && f[1])
+          .map((f) => ({ az: f[0], ru: f[1], src: f[2] || '', units: (f[3] || '').split(',').map((x) => x.trim()).filter(Boolean) }));
+      }
+    } catch (e) { /* без базовых предложений уроки берут фразы только из конспекта */ }
   }
 
   /*
@@ -717,6 +744,7 @@
         if (!s.checked || !s.ru || (maxLevel && s.level > maxLevel)) return false;
         const n = AzGrammar.tokens(s.az).length;
         if (n < 3 || n > 9) return false;
+        if (s.units && s.units.length) return s.units.includes(u.id);
         return (!topics && !re) || (topics && topics.includes(s.topic)) || (re && re.test(s.az));
       });
     });
@@ -780,10 +808,13 @@
     return out;
   }
 
+  // при равной сложности простые предложения носителей идут раньше фраз из конспекта
+  const baseFirst = (s) => (s.origin === 'base' ? 0 : 1);
+
   // предложения блока: сначала те, что ещё не встречались, среди них — от простых к сложным
   function lessonSents(u) {
     const seen = (s) => (S.sprogress[s.id] ? S.sprogress[s.id].s : 0);
-    return shuffle(unitSents(u).slice()).sort((a, b) => seen(a) - seen(b) || a.level - b.level);
+    return shuffle(unitSents(u).slice()).sort((a, b) => seen(a) - seen(b) || a.level - b.level || baseFirst(a) - baseFirst(b));
   }
 
   function lessonPhrases(topic) {
@@ -933,7 +964,8 @@
   function buildStageSent(st, node) {
     const lvl = node.done ? 'medium' : 'easy';
     const practice = (x) => (S.sprogress[x.s.id] ? S.sprogress[x.s.id].s : 0);
-    const sents = shuffle(stageSents(st).slice()).sort((a, b) => practice(a) - practice(b) || a.s.level - b.s.level).slice(0, 5);
+    const sents = shuffle(stageSents(st).slice())
+      .sort((a, b) => practice(a) - practice(b) || a.s.level - b.s.level || baseFirst(a.s) - baseFirst(b.s)).slice(0, 5);
     const words = stageWords(st).filter((c) => buildableExample(c));
     // сначала примеры к уже знакомым словам
     const cards = shuffle(words.filter((c) => S.progress[c.id])).concat(shuffle(words.filter((c) => !S.progress[c.id]))).slice(0, 8 - sents.length);
@@ -972,12 +1004,14 @@
       for (const i of shuffle(u.quiz.map((_, k) => k)).slice(0, 2)) items.push({ t: 'z', u: u.id, i });
     }
     const used = new Set();
+    // для проверки берём самые простые предложения блока: сначала лёгкие, из них — базовые
+    const easiest = (list, n) => shuffle(shuffle(list.slice()).sort((a, b) => a.level - b.level || baseFirst(a) - baseFirst(b)).slice(0, n));
     // в этапе без блоков слов (одна грамматика) заданий на предложения больше
     const wantCloze = ids.length ? 3 : 6;
     for (let pass = 0; pass < 3 && used.size < wantCloze; pass++) {
       for (const u of shuffle(units.filter((x) => !x.noCloze && unitSents(x).length))) {
         if (used.size >= wantCloze) break;
-        for (const s of shuffle(unitSents(u).slice()).slice(0, 12)) {
+        for (const s of easiest(unitSents(u), 16)) {
           if (used.has(s.id)) continue;
           const cz = AzGrammar.makeCloze(s, u.focus, LEX, u.variants);
           if (!cz || !cz.hit) continue;
@@ -987,7 +1021,8 @@
         }
       }
     }
-    const builds = shuffle(stageSents(st).filter((x) => !used.has(x.s.id))).slice(0, ids.length ? 2 : 4).map((x) => ({ t: 'u', id: x.s.id, lvl: 'easy' }));
+    const builds = easiest(stageSents(st).map((x) => x.s).filter((s) => !used.has(s.id)), 14)
+      .slice(0, ids.length ? 2 : 4).map((s) => ({ t: 'u', id: s.id, lvl: 'easy' }));
     return shuffle(items).concat(builds);
   }
 
@@ -1191,6 +1226,8 @@
    * той же части речи и похожей длины. Похожие по написанию варианты появляются
    * только у хорошо выученных слов, чтобы базовая тренировка оставалась простой.
    */
+  const PROPER = /^[A-ZƏĞİÖÜŞÇ]/;
+
   function pickDistractors(card, dir, level, pool) {
     const text = (c) => (dir === 'fwd' ? c.gloss : c.az);
     const target = text(card);
@@ -1200,7 +1237,9 @@
     const hard = level >= 5;
     const scored = [];
     // в уроке — слова того же блока, в тренировке дня — всё, кроме ещё не начатых базовых слов
-    const from = pool && pool.filter((c) => c.lang === card.lang).length >= 8 ? pool : dailyWords();
+    let from = pool && pool.filter((c) => c.lang === card.lang).length >= 8 ? pool : dailyWords();
+    // для названия страны добавляем остальные названия, даже ещё не начатые
+    if (PROPER.test(card.az)) from = from.concat(ACTIVE.filter((c) => PROPER.test(c.az) && !from.includes(c)));
     for (const c of from) {
       if (c.id === card.id || c.lang !== card.lang) continue;
       const t = text(c);
@@ -1208,6 +1247,8 @@
       // то же написание с другим значением (çay — «чай» и «река») неправильным вариантом быть не может
       if (fold(c.az) === fold(card.az)) continue;
       let s = 0;
+      // к названию страны в варианты — тоже названия, иначе заглавная буква выдаёт ответ
+      if (PROPER.test(card.az) && PROPER.test(c.az)) s += 6;
       if (c.type === card.type) s += 3;
       if (wc(t) === tWc) s += 1;
       s += 1.5 * Math.min(t.length, tLen) / Math.max(t.length, tLen);
@@ -1222,7 +1263,8 @@
     }
     scored.sort((a, b) => b.s - a.s);
     const window = hard ? 8 : 14;
-    const top = shuffle(scored.slice(0, window));
+    let top = shuffle(scored.slice(0, window));
+    if (PROPER.test(card.az)) top = shuffle(scored.filter((x) => PROPER.test(x.c.az))).concat(top);
     const picked = [];
     const seen = new Set([target]);
     for (const x of top.concat(scored.slice(window))) {
@@ -2305,9 +2347,18 @@
       unitBtns = next ? `<button class="btn primary big" data-act="nstart" data-n="${next.id}">${next === node
         ? (node.kind === 'unit' ? 'Следующий урок' : 'Попробовать ещё раз') : `Дальше: ${esc(next.title)}`}</button>` : '';
     }
+    // праздничный итог: эмодзи по типу шага и конфетти, если шаг засчитан
+    const win = session.completed && session.passed;
+    const SUM_EMOJI = { unit: '🎉', sent: '🧱', story: '📖', check: '🏁' };
+    const emoji = !session.completed ? '⏸️' : !session.passed ? '💪'
+      : /Этап \d+ пройден/.test(title) ? '🏆' : (node && SUM_EMOJI[node.kind]) || '🎉';
+    const COLORS = ['#6c47ff', '#ff8a00', '#1a9c55', '#e64980', '#1492d4', '#f5a800'];
+    const confetti = !win ? '' : `<div class="confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, k) =>
+      `<i style="left:${Math.round(Math.random() * 96) + 2}%;background:${COLORS[k % COLORS.length]};animation-delay:${(Math.random() * 0.9).toFixed(2)}s;animation-duration:${(2 + Math.random() * 1.4).toFixed(2)}s"></i>`).join('')}</div>`;
     $app.innerHTML = `
-      <div class="summary${session.completed && session.passed ? '' : ' dim'}">
-        <div class="big-check">${ICONS.check}</div>
+      ${confetti}
+      <div class="summary${win ? '' : ' dim'}">
+        <div class="sum-emoji" aria-hidden="true">${emoji}</div>
         <h2>${title}</h2>
         ${session.xp ? `<div class="xp-gain">${ICONS.bolt}<b>+${session.xp}</b> очков опыта</div>` : ''}
         ${unitLine}
@@ -2364,7 +2415,7 @@
       const dueTxt = p ? (p.d <= t ? 'сегодня' : `через ${p.d - t} дн.`) : '';
       const main = isSent
         ? `<b lang="az">${esc(c.az)}</b><span>${esc(c.ru)}</span>
-           <span class="tags"><em class="chip lvl-${LEVEL_BY_N[c.level]}">${SENT_LEVELS[LEVEL_BY_N[c.level]].label.toLowerCase()}</em> <em class="chip topic">${esc(AzGrammar.TOPICS[c.topic] || '')}</em></span>`
+           <span class="tags"><em class="chip lvl-${LEVEL_BY_N[c.level]}">${SENT_LEVELS[LEVEL_BY_N[c.level]].label.toLowerCase()}</em> <em class="chip topic">${esc(AzGrammar.TOPICS[c.topic] || '')}</em>${c.origin === 'base' ? ' <em class="chip">база</em>' : ''}</span>`
         : `<b lang="az">${esc(c.az)}</b><span>${esc(c.gloss)}${c.lang === 'en' ? ' <em class="chip">EN</em>' : ''}${c.origin === 'pdf' ? ' <em class="chip">PDF</em>' : ''}${c.origin === 'base' ? ' <em class="chip">база</em>' : ''}${c.edited ? ' <em class="chip new">исправлено</em>' : ''}</span>`;
       return `<li class="w ${st} ${isSent ? 'sentence' : ''}" ${isSent ? '' : `data-act="card" data-id="${c.id}"`}>
         <i class="st"></i>
@@ -2411,7 +2462,8 @@
 
   // какие этапы развёрнуты на главной: по умолчанию только текущий
   const pathUi = { open: {} };
-  const NODE_ICONS = { s: 'words', g: 'bricks', sent: 'tiles', story: 'story', check: 'flag' };
+  // значки шагов: слова, грамматика, предложения, история, проверка
+  const NODE_EMOJI = { s: '📘', g: '🧩', sent: '🧱', story: '💬', check: '🏁' };
 
   function nodeStartLabel(node) {
     if (node.kind === 'unit') return node.done ? 'Повторить' : `Начать урок ${node.n + 1} из ${node.need}`;
@@ -2439,7 +2491,7 @@
       const open = pathUi.open[st.id] != null ? pathUi.open[st.id] : isCur;
       const nodes = !open ? '' : `<ol class="nodes">${x.nodes.map((n) => {
         const cur = n === info.current;
-        const icon = n.done ? ICONS.check : ICONS[NODE_ICONS[n.kind === 'unit' ? n.unit.kind : n.kind]];
+        const icon = n.done ? ICONS.check : NODE_EMOJI[n.kind === 'unit' ? n.unit.kind : n.kind];
         return `<li class="node n-${n.kind}${n.done ? ' done' : ''}${cur ? ' cur' : ''}">
           <button class="node-row" data-act="node" data-n="${n.id}">
             <span class="n-ico">${icon}</span>
@@ -2449,10 +2501,10 @@
           ${cur ? `<button class="btn primary big node-go" data-act="nstart" data-n="${n.id}">${nodeStartLabel(n)}</button>` : ''}
         </li>`;
       }).join('')}</ol>`;
-      return `<section class="stage${x.complete ? ' done' : ''}${isCur ? ' cur' : ''}${open ? ' open' : ''}">
+      return `<section class="stage${x.complete ? ' done' : ''}${isCur ? ' cur' : ''}${open ? ' open' : ''}" style="--c:${st.color || ''};--cd:${st.dark || ''}">
         <button class="stage-head" data-act="stoggle" data-s="${st.id}" aria-expanded="${open}">
-          <span class="stage-num">${x.complete ? ICONS.check : k + 1}</span>
-          <span class="stage-main"><span class="stage-kicker">Этап ${k + 1}${x.complete ? ' · пройден' : isCur ? ' · сейчас' : ''}</span>
+          <span class="stage-num" aria-hidden="true">${st.icon || k + 1}</span>
+          <span class="stage-main"><span class="stage-kicker">Этап ${k + 1}${x.complete ? ' · пройден ⭐' : isCur ? ' · сейчас' : ''}</span>
             <b>${esc(st.title)}</b><span class="stage-sub">${esc(st.sub)}</span></span>
           <span class="stage-count">${x.done}/${x.nodes.length}</span>
         </button>
@@ -2564,7 +2616,7 @@
         <label class="toggle"><span>Слова из PDF-конспекта <span class="muted">(${pdfWords})</span></span><input type="checkbox" data-act="toggle" data-k="includePdf" ${s.includePdf ? 'checked' : ''}></label>
         <small class="muted">Рукописный «Az lessons.pdf» распознан один раз и встроен в приложение. Появятся новые страницы — его нужно распознать заново.</small>
         ${BASE.length ? `<label class="toggle"><span>Базовый словарь <span class="muted">(${ALL.filter((c) => c.origin === 'base').length})</span></span><input type="checkbox" data-act="toggle" data-k="includeBase" ${s.includeBase ? 'checked' : ''}></label>
-        <small class="muted">Простые слова начального уровня, которых нет в конспекте: числа, дни недели, семья, еда. Они изучаются в разделе «Уроки», а потом повторяются в тренировке дня.</small>` : ''}
+        <small class="muted">Простые слова и предложения начального уровня, которых нет в конспекте: числа, дни недели, семья, еда. Слова изучаются в этапах курса, а потом повторяются в тренировке дня. Предложения (${SENTS.filter((x) => x.origin === 'base').length}) написаны носителями азербайджанского и взяты из открытого корпуса Tatoeba (лицензия CC BY 2.0 FR).</small>` : ''}
       </section>
 
       <section class="card form">

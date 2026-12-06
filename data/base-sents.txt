@@ -1,0 +1,235 @@
+# Простые предложения для первых уроков. Источник: Tatoeba (tatoeba.org), лицензия CC BY 2.0 FR;
+# написаны носителями азербайджанского, часть переводов и написаний исправлена при вычитке.
+# Поля: азербайджанское | перевод | номер предложения на Tatoeba | блоки курса
+Bu sənin evindir. | Это твой дом. | 3990452 | g-cop,g-poss,g-acc,g-order
+Sən həkim deyilsən. | Ты не врач. | 4314644 | g-cop,g-neg,g-order
+Bu limon ağacıdır. | Это лимонное дерево. | 4800971 | g-cop,g-order
+Ona kömək lazımdır. | Ей нужна помощь. | 4108745 | g-case,g-modal,g-order
+Bu sizin otağınızdır? | Это ваша комната? | 4412879 | g-cop,g-poss,g-acc,g-q,g-order
+Mən qəmgin deyiləm. | Я не грустный. | 5367549 | g-cop,g-neg,g-order
+Xəstəxanalar çox bahalıdır. | Больницы очень дорогие. | 2603294 | g-cop,g-order
+Bilirsən, saat neçədir? | Ты знаешь, который час? | 4120002 | g-cop,g-pres,g-q
+Ət necədir? Dadlıdır? | Как мясо? Вкусное? | 13312294 | g-cop,g-q
+Bunu dayandırmağın vaxtıdır. | Пора это прекратить. | 13313178 | g-cop,g-acc,g-voice
+Bu hansı dildir? | Какой это язык? | 4800998 | g-cop,g-q,g-order
+Bu yaxşı çaydır. | Это хороший чай. | 4510637 | g-cop,g-order
+Təkrar biliyin anasıdır. | Повторение — мать учения. | 4340530 | g-cop,g-acc,g-order
+Sevimli filmin hansıdır? | Какой у тебя любимый фильм? | 13393809 | g-cop,g-poss,g-q,g-order
+O sənin müəllimindir? | Он твой учитель? | 4076488 | g-cop,g-poss,g-acc,g-q,g-order
+Böyük evim var. | У меня большой дом. | 2715181 | g-poss,g-order
+Niyə sabah yox? | Почему не завтра? | 13641741 | g-neg,g-q
+Niyə də yox? | Почему бы и нет? | 13641734 | g-neg,g-q
+Sadəcə onlara yox de. | Просто скажи им «нет». | 13344537 | g-case,g-neg,g-imp
+Yox, mən sənin atanam. | Нет, я твой отец. | 13411177 | g-cop,g-poss,g-neg,g-acc
+Onlar mənə deyiblər. | Они мне сказали. | 4191132 | g-case,g-perf,g-order
+Göyərçinlərə yem ver. | Покорми голубей. | 13312136 | g-case,g-imp
+Onları buradan çıxart. | Выведи их отсюда. | 13518427 | g-case,g-acc,g-imp,g-voice
+Mən çox şadam. | Я очень рада. | 4076539 | g-cop,g-order
+Mənə lüğət al. | Купи мне словарь. | 8780150 | g-case,g-imp
+Axtarmağa davam eləyin. | Продолжайте искать. | 13364080 | g-case,g-imp
+Qaçmağa davam et. | Продолжай бежать. | 13364084 | g-case,g-imp
+Ona fikir verməyin. | Не обращайте на него внимания. | 13368477 | g-case,g-neg,g-imp
+Bir də baxın. | Посмотрите ещё раз. | 13364132 | g-imp
+Mənimlə evə gəlin. | Идёмте со мной домой. | 13342616 | g-case,g-imp,g-post
+Mən tamamilə ciddiyəm. | Я абсолютно серьёзен. | 4343058 | g-cop,g-order
+Bizimlə işləmək istəyirsiniz? | Вы хотите работать с нами? | 13639429 | g-pres,g-q,g-modal,g-post,g-order
+Əl vurma ona. | Не трогай его. | 13371744 | g-case,g-neg,g-imp
+Heç nə deməyin. | Ничего не говорите. | 13364146 | g-neg,g-imp
+Mən bu restorandayam. | Я в этом ресторане. | 4421166 | g-cop,g-case,g-order
+Məndən nə istəyirlər? | Чего от меня хотят? | 4343041 | g-case,g-pres,g-q,g-modal,g-order
+Biz səni sevirik. | Мы тебя любим. | 4336775 | g-pres,g-acc,g-order
+Hamı sizi sevir. | Все вас любят. | 3990557 | g-pres,g-acc,g-order
+Qəhvə maşını işləmir. | Кофемашина не работает. | 12898238 | g-neg,g-order
+O iş axtarır. | Она ищет работу. | 4321344 | g-pres,g-order
+Bu mənim qardaşımdır. | Это мой брат. | 4100989 | g-cop,g-poss,g-acc,g-order
+Onun zəngini gözləyirəm. | Я жду его звонка. | 4174474 | g-poss,g-pres,g-acc,g-order
+Sizdən xoşum gəlir. | Вы мне нравитесь. | 4419552 | g-poss,g-case,g-pres,g-order
+Sən mən deyilsən. | Ты не я. | 3990560 | g-cop,g-neg,g-order
+O heç ağlamadı. | Она совсем не плакала. | 4168207 | g-neg,g-past,g-order
+Biletimi tapa bilmirəm. | Я не могу найти свой билет. | 13619576 | g-poss,g-neg,g-acc,g-modal,g-order
+Mən danışa bilmirəm. | Я не могу говорить. | 4109111 | g-neg,g-modal,g-order
+Onlarla danışmaq istəmirsən? | Ты не хочешь с ними разговаривать? | 13641242 | g-neg,g-q,g-modal,g-post,g-order
+İzaha ehtiyac yoxdur. | Нет необходимости объяснять. | 4339264 | g-poss,g-case,g-neg,g-order
+Niyə cavab vermədin? | Почему ты не ответила? | 13330791 | g-neg,g-past,g-q,g-order
+Mənə niyə inanmadın? | Почему ты мне не поверил? | 13518355 | g-case,g-neg,g-past,g-q,g-order
+Mənim vaxtım yoxdur. | У меня нет времени. | 4191103 | g-poss,g-neg,g-acc,g-order
+Sualıma cavab vermədin. | Ты не ответил на мой вопрос. | 2721128 | g-poss,g-case,g-neg,g-past,g-order
+Heç kim gəlmədi. | Никто не пришёл. | 13522706 | g-neg,g-past,g-order
+Boz səmanı sevmirəm. | Не люблю серое небо. | 13329605 | g-neg,g-acc,g-order
+Niyə mənimlə qalmadın? | Почему ты не остался со мной? | 4340630 | g-neg,g-past,g-q,g-post,g-order
+Soyuq su içmirəm. | Я не пью холодную воду. | 10299915 | g-neg,g-order
+Qız pəncərəni sındırdı. | Девочка разбила окно. | 4116238 | g-acc,g-past,g-voice,g-order
+Bu, çoxlarını təəccübləndirdi. | Это удивило многих. | 2883653 | g-acc,g-past,g-voice,g-order
+Sən hamını tanıyırsan. | Ты всех знаешь. | 4076583 | g-pres,g-acc,g-order
+Biz bunu bilirik. | Мы это знаем. | 3994369 | g-pres,g-acc,g-order
+Məni tutmağa çalış. | Попробуй меня поймать. | 13344517 | g-case,g-acc,g-imp
+Siz qapını açırsınız. | Вы открываете дверь. | 4407525 | g-pres,g-acc,g-order
+Mən Avstraliyanı sevirəm. | Я люблю Австралию. | 4099855 | g-pres,g-acc,g-order
+Bıçağını mənə ver. | Дай мне свой нож. | 13344545 | g-poss,g-case,g-acc,g-imp
+Bir-birlərini təbrik etdilər. | Они поздравили друг друга. | 13333054 | g-acc,g-past,g-order
+Mən sənə baxmırdım. | Я на тебя не смотрел. | 3991009 | g-case,g-neg,g-past,g-order
+Biz orada idik. | Мы были там. | 3986483 | g-case,g-past,g-order
+Oldu, təşəkkür edirəm. | Ладно, спасибо. | 2693128 | g-pres,g-past
+Onlar balıqları yemlədilər. | Они кормили рыбок. | 4410943 | g-acc,g-past,g-order
+Mənim arvadım var. | У меня есть жена. | 4279671 | g-poss,g-acc,g-order
+Mən onu tanıdım. | Я его узнал. | 5343454 | g-acc,g-past,g-order
+O xoşunuza gəldi? | Он вам понравился? | 5343445 | g-poss,g-past,g-q,g-order
+Biz orada olmuşuq. | Мы там бывали. | 3986481 | g-case,g-perf,g-order
+İndi başa düşürük. | Теперь мы понимаем. | 4339225 | g-pres,g-order
+Biz Barselonaya getdik. | Мы поехали в Барселону. | 13374176 | g-case,g-past,g-order
+Mən tort bişirirdim. | Я пекла торт. | 4337044 | g-past,g-order
+Onlar rəqs etdilər. | Они танцевали. | 13335926 | g-past,g-order
+Sən bunu bilmirdin? | Ты этого не знал? | 3989070 | g-neg,g-acc,g-past,g-q,g-order
+Sən məndən danışırsan? | Ты обо мне говоришь? | 5369926 | g-case,g-pres,g-q,g-order
+Sabah gələ bilərsiniz? | Вы можете прийти завтра? | 4107134 | g-q,g-modal,g-order
+Nə qədər istəyirsiniz? | Сколько вы хотите? | 4101009 | g-pres,g-q,g-modal,g-post,g-order
+Sən harada yaşayırsan? | Где ты живёшь? | 4106907 | g-case,g-pres,g-q,g-order
+Sən haradan bilirsən? | Откуда ты знаешь? | 4118617 | g-case,g-pres,g-q,g-order
+O Əlcəzairdə yaşayır? | Она живёт в Алжире? | 4110910 | g-case,g-pres,g-q,g-order
+Səni kim gördü? | Кто тебя видел? | 13348312 | g-acc,g-past,g-q,g-order
+Bu yer boşdur? | Это место свободно? | 3989990 | g-cop,g-q,g-order
+Məni niyə dayandırdınız? | Почему вы меня остановили? | 13375518 | g-acc,g-past,g-q,g-voice,g-order
+Onlar cavab verəcəklər. | Они ответят. | 13368281 | g-fut,g-order
+Sabah hara gedəcəksiniz? | Куда вы завтра пойдёте? | 13347314 | g-case,g-q,g-fut,g-order
+Bir gün anlayacaqsınız. | Однажды вы поймёте. | 5156258 | g-fut,g-order
+Onlar bizi tutacaqlar. | Они нас поймают. | 13351999 | g-acc,g-fut,g-order
+Nə vaxt gələcəksiniz? | Когда вы придёте? | 13374126 | g-q,g-fut,g-order
+Qonaq otağında yatacaqsınız? | Вы будете спать в гостиной? | 13332785 | g-case,g-q,g-fut,g-order
+Onlar səni tapacaqlar. | Они тебя найдут. | 13352013 | g-acc,g-fut,g-order
+Sabah burada olacaqsınız? | Вы завтра будете здесь? | 4279595 | g-case,g-q,g-fut,g-order
+Növbəti dəfə daha tez gələcəyəm. | В следующий раз приду пораньше. | 13638528 | g-fut,g-cmp,g-order
+Siz burada heç nə tapmayacaqsınız. | Вы здесь ничего не найдёте. | 3989087 | g-case,g-neg,g-fut,g-order
+Bu gün harada nahar edəcəksiniz? | Где вы сегодня будете обедать? | 13329904 | g-case,g-q,g-fut,g-order
+Mən gələcəkdə həkim olmaq istəyirəm. | В будущем я хочу стать врачом. | 4076457 | g-case,g-pres,g-modal,g-order
+Məncə, bu işləməyəcək. | По-моему, это не сработает. | 13312094 | g-neg,g-fut
+Bu da qatar! | А вот и поезд. | 4409419 | g-cop
+Gününüz xoş olsun. | Хорошего дня. | 13343337 | g-poss,g-magic
+Gəl yanımda otur. | Иди сядь рядом со мной. | 13344550 | g-case,g-imp
+Gələn həftə görüşənədək. | До встречи на следующей неделе. | 13344665 | g-rel,g-conv
+O, onu gözləyəcək. | Он будет ждать её. | 13632460 | g-acc,g-fut,g-order
+Bir dəqiqə gözləyin! | Подождите минутку! | 4116166 | g-imp
+Mənə yaxın gəlmə! | Не подходи ко мне. | 4314737 | g-case,g-neg,g-imp
+Gəl çölə çıxaq! | Давай выйдем на улицу! | 13423192 | g-case,g-magic
+Dəstəyi yerə qoyma! | Не клади трубку. | 13370058 | g-case,g-neg,g-acc,g-imp
+Bu qapıları açın! | Откройте эти двери! | 3990128 | g-acc,g-imp
+Sənə ehtiyacım olmayacaq. | Ты мне не понадобишься. | 4344067 | g-poss,g-case,g-neg,g-fut,g-order
+Heç kəs bilməyəcək. | Никто не узнает. | 13615930 | g-neg,g-fut,g-order
+Hər şey hazırdır! | Всё готово. | 2693137 | g-cop,g-order
+O hazır olmayacaq. | Она не будет готова. | 4321343 | g-neg,g-fut,g-order
+Bu kitabı oxuyun! | Прочитайте эту книгу! | 4405004 | g-acc,g-imp
+Gəlin televizora baxaq. | Давайте посмотрим телевизор. | 2871137 | g-case,g-magic
+Gəl qarpız yeyək! | Давай поедим арбуз! | 4411450 | g-magic
+Gəl çöldə danışaq. | Давай поговорим снаружи. | 13344363 | g-case,g-magic
+Gəlin taksi tutaq. | Давайте возьмём такси. | 13389481 | g-magic
+Gəl bunu edək. | Давай это сделаем. | 13332774 | g-acc,g-magic
+Gəlin avtobusa minək. | Давайте поедем на автобусе. | 13376341 | g-case,g-magic
+İstəmirəm ki, məni unudasan. | Я не хочу, чтобы ты меня забыл. | 3990409 | g-neg,g-acc,g-magic,g-modal
+Məsləhət görürəm ki, qarışmayasan. | Советую тебе не вмешиваться. | 13332766 | g-pres,g-neg,g-magic
+Olar, birinci mən gedim? | Можно я пойду первой? | 13350173 | g-q,g-magic
+Çalışıram ki, bunun haqqında düşünməyim. | Я стараюсь об этом не думать. | 4191122 | g-pres,g-neg,g-magic,g-post
+İstərdim ki, yenidən dost olaq. | Я бы хотел, чтобы мы снова были друзьями. | 3988859 | g-magic,g-modal
+İstərdim ki, mənim yerimə sən gedəsən. | Я бы хотел, чтобы вместо меня пошёл ты. | 13329434 | g-magic,g-modal
+Mən tək getməliyəm. | Я должен пойти один. | 4109138 | g-modal,g-order
+Biz səninlə danışmalıyıq. | Нам надо с тобой поговорить. | 4123535 | g-modal,g-post,g-order
+Biz həkim tapmalıyıq. | Мы должны найти врача. | 4314624 | g-modal,g-order
+İndi danışa bilərik. | Теперь мы можем поговорить. | 13344382 | g-modal,g-order
+Onunla işləyə bilmərəm. | Я не могу с ней работать. | 13639476 | g-neg,g-modal,g-post,g-order
+Əvvəlcə onlarla danışmalıyam. | Мне нужно сначала с ними поговорить. | 13641159 | g-modal,g-post,g-order
+Ona kömək etməlisiniz. | Вы должны ей помочь. | 13375516 | g-case,g-modal,g-order
+Biz yeriməli olduq. | Нам пришлось идти пешком. | 4116412 | g-past,g-modal,g-order
+Təlimatları oxumalı idim. | Мне надо было прочитать инструкции. | 8780160 | g-acc,g-past,g-modal,g-order
+Sən ona deməliydin. | Ты должен был ему сказать. | 3991092 | g-case,g-past,g-modal,g-order
+Onunla danışmalı idim. | Мне нужно было с ним поговорить. | 13641147 | g-past,g-modal,g-post,g-order
+Siz burada qalmalısınız. | Вы должны остаться здесь. | 3995013 | g-case,g-modal,g-order
+Mən burada qalmalıyam. | Мне нужно остаться здесь. | 13315232 | g-case,g-modal,g-order
+Sevdiklərin haqqında düşün. | Подумай о тех, кого любишь. | 13362204 | g-imp,g-post,g-rel
+İstədiyiniz kimi edin. | Делайте как хотите. | 13522742 | g-imp,g-post,g-rel
+Mənim üçün darıxmayacaqsan. | Ты не будешь по мне скучать. | 3988914 | g-neg,g-fut,g-post,g-order
+Biz əvvəl görüşmüşük. | Мы встречались раньше. | 4340791 | g-perf,g-order
+Yatmazdan əvvəl yemə! | Не ешь перед сном. | 4339128 | g-neg,g-imp,g-post
+Sənin haqqında danışıram. | Я говорю о тебе. | 2676491 | g-pres,g-post,g-order
+Nə qədər balıq tutmusunuz? | Сколько вы поймали рыбы? | 4321357 | g-q,g-post,g-perf,g-order
+Mənim üçün darıxmısan? | Ты скучал по мне? | 13615935 | g-q,g-post,g-perf,g-order
+Bu, heyvanlar haqqında kitabdır. | Это книга о животных. | 13638837 | g-cop,g-post,g-order
+Sıfır birdən əvvəl gəlir. | Ноль идёт перед единицей. | 4412865 | g-pres,g-post,g-order
+Niyə bu qədər tələsirsiniz? | Почему вы так спешите? | 13518321 | g-pres,g-q,g-post,g-order
+Anlayışınız üçün təşəkkür edirik. | Благодарим вас за понимание. | 13345399 | g-poss,g-pres,g-post,g-order
+Daha güclü dart. | Тяни сильнее. | 13348324 | g-imp,g-cmp
+Daha sürətli sür. | Езжай быстрее. | 13362150 | g-imp,g-cmp
+Daha yaxından bax. | Посмотри поближе. | 13364113 | g-imp,g-cmp
+Bu, ən pisidir. | Это хуже всего. | 13395256 | g-cop,g-cmp,g-order
+Səndən daha yaxşıyam. | Я лучше тебя. | 2680510 | g-cop,g-cmp,g-order
+Daha pisini görmüşük. | Мы видели и похуже. | 13350530 | g-acc,g-cmp,g-perf,g-order
+Sən ondan daha gözəlsən. | Ты красивее её. | 3989978 | g-cop,g-cmp,g-order
+Mən daha ondan qorxmuram. | Я его больше не боюсь. | 10233831 | g-case,g-neg,g-order
+O daha yeriyə bilmir. | Он больше не может идти. | 4411459 | g-neg,g-modal,g-order
+Bu alma daha qırmızıdır. | Это яблоко краснее. | 4090214 | g-cop,g-cmp,g-order
+Bunu daha əvvəl eşitmişəm. | Я слышала это раньше. | 13330054 | g-acc,g-cmp,g-perf,g-order
+O, daha orada yaşamır. | Она там больше не живёт. | 13330940 | g-case,g-neg,g-order
+Kitab ən yaxşı hədiyyədir. | Книга — лучший подарок. | 4339213 | g-cop,g-cmp,g-order
+Xoşbəxt uşaqlığım olub. | У меня было счастливое детство. | 13329840 | g-poss,g-perf,g-order
+Ali məktəbi bitirib. | Он окончил вуз. | 5362500 | g-acc,g-perf,g-order
+Bunu səndən öyrənmişəm. | Я научился этому у тебя. | 13518465 | g-case,g-acc,g-perf,g-order
+Mən dağlarda böyümüşəm. | Я вырос в горах. | 3989165 | g-case,g-perf,g-order
+Mən buna öyrəşmişəm. | Я к этому привык. | 4276357 | g-case,g-perf,g-order
+Onu səhv oxumuşam. | Я прочитал это неправильно. | 13342600 | g-acc,g-perf,g-order
+O nədən hazırlanıb? | Из чего это сделано? | 13785787 | g-case,g-q,g-perf,g-voice,g-order
+Heç nə dəyişməyib. | Ничего не изменилось. | 13364099 | g-neg,g-perf,g-order
+Sən onu tanıyırsan. | Ты её знаешь. | 4279500 | g-pres,g-acc,g-order
+İstəyirsən, mən sürüm? | Хочешь, я сяду за руль? | 13641254 | g-pres,g-q,g-magic,g-modal
+Bayırda gözləyə bilərsən. | Можешь подождать снаружи. | 4249338 | g-case,g-modal,g-order
+Onun atasını tanıyırsan? | Ты знаешь её отца? | 4336952 | g-poss,g-pres,g-acc,g-q,g-order
+Biz tezliklə qayıdacağıq. | Мы скоро вернёмся. | 4339092 | g-fut,g-order
+Yaxşı ki, varsınız. | Хорошо, что вы есть. | 13632931 | g-rel
+Biz yenə görüşəcəyik. | Мы встретимся снова. | 4314763 | g-fut,g-order
+Biz dost olacağıq. | Мы будем друзьями. | 13350526 | g-fut,g-order
+Tanımadığın adamlarla danışma. | Не разговаривай с незнакомыми людьми. | 13644187 | g-neg,g-imp,g-post,g-rel
+Biz burada gözləyəcəyik. | Мы будем ждать здесь. | 4170710 | g-case,g-fut,g-order
+Nə olsun ki? | Ну и что? | 13664765 | g-q
+Onun dediyinə inanma. | Не верь тому, что он говорит. | 4174485 | g-case,g-neg,g-imp,g-rel
+Məqsəd qalib gəlməkdir. | Цель — победить. | 13329129 | g-cop,g-order
+Hə, artıq başlayıb. | Да, уже началось. | 4174403 | g-perf
+Bir dənə qalıb. | Остался один. | 13395622 | g-perf,g-order
+Mən qalib gəldim. | Я выиграл. | 13337116 | g-past,g-order
+Siz Milanda işləyirsiniz. | Вы работаете в Милане. | 3991051 | g-case,g-pres,g-order
+Hamısı çıxıb gedib. | Они все ушли. | 13352053 | g-perf,g-conv
+Biz Macarıstanda yaşayırıq. | Мы живём в Венгрии. | 2423270 | g-case,g-pres,g-order
+Məni qoyub getməyin. | Не бросайте меня. | 13370793 | g-neg,g-acc,g-imp,g-conv
+Yardım edə bildiniz? | Вы смогли помочь? | 13348089 | g-past,g-q,g-modal,g-order
+O xəstə deyildi. | Она не болела. | 3988797 | g-cop,g-neg,g-past,g-order
+Biz dost deyildik. | Мы не были друзьями. | 4279482 | g-cop,g-neg,g-past,g-order
+Mətbəxin qapısı açıldı. | Дверь кухни открылась. | 4000849 | g-acc,g-past,g-voice,g-order
+Günəş bir ulduzdur. | Солнце — звезда. | 13329582 | g-cop,g-order
+Bu, gözəl güldür. | Это красивый цветок. | 13363496 | g-cop,g-order
+Duz çəki ilə satılır. | Соль продаётся на вес. | 7463677 | g-pres,g-post,g-voice,g-order
+Çətirlər yaxşı satılır. | Зонтики хорошо продаются. | 13644057 | g-pres,g-voice,g-order
+Kitab almaq istəyirəm. | Я хочу купить книгу. | 4314797 | g-pres,g-modal,g-order
+Heç kimlə danışma. | Ни с кем не разговаривай. | 13644184 | g-neg,g-imp,g-post
+Mən kor deyiləm. | Я не слепой. | 4099802 | g-cop,g-neg,g-order
+İşləməyə davam elə. | Продолжай работать. | 13364043 | g-case,g-imp
+Yunanıstanda çoxlu adalar var. | В Греции много островов. | 4090414 | g-poss,g-case,g-order
+Sadəcə səninlə danışmaq istəyirdim. | Я просто хотел с тобой поговорить. | 13641137 | g-past,g-modal,g-post,g-order
+Sən gözəl qadınsan. | Ты красивая женщина. | 4998613 | g-cop,g-order
+Bu Avstraliyada çəkilib. | Это было снято в Австралии. | 4099893 | g-case,g-perf,g-voice,g-order
+Hələ hə deməmişəm. | Я ещё не сказал «да». | 4191163 | g-neg,g-perf,g-order
+Onunla danışmağa getdim. | Я пошёл с ним поговорить. | 13639544 | g-case,g-past,g-post,g-order
+Bu restoranın atmosferini bəyənirəm. | Мне нравится атмосфера этого ресторана. | 13329645 | g-pres,g-acc,g-order
+Özümü pis hiss edirəm. | Я плохо себя чувствую. | 13329825 | g-pres,g-acc,g-order
+O söz çox işlədilmir. | Это слово не очень часто используется. | 13328566 | g-neg,g-voice,g-order
+O çantanı mənə verin. | Дайте мне ту сумку. | 13343305 | g-case,g-acc,g-imp
+Hansı maşını aldın? | Какую машину ты купил? | 4314727 | g-acc,g-past,g-q,g-order
+Ona etibar edə bilərsiniz. | Вы можете ему доверять. | 13344649 | g-case,g-modal,g-order
+Bilmirəm. Sən nə düşünürsən? | Не знаю. Ты как думаешь? | 13345134 | g-pres,g-neg,g-q
+Özümü yaxşı hiss etmirəm. | Я чувствую себя нехорошо. | 13522708 | g-neg,g-acc,g-order
+Artıq kirayə pulumuzu ödəmişik. | Мы уже заплатили за аренду. | 13329556 | g-poss,g-acc,g-perf,g-order
+O, qəmgin görünür. | Она выглядит грустной. | 13635536 | g-pres,g-order
+O, mənim sevdiyim qadındır. | Она женщина, которую я люблю. | 13329154 | g-cop,g-rel
+Mən qarpız xoşlayıram. | Мне нравится арбуз. | 4411446 | g-pres,g-order
+O salamlaşdı və getdi. | Он поздоровался и ушёл. | 13313272 | g-past,g-order
+Sabah yeni müəllimimiz olacaq. | Завтра у нас будет новый учитель. | 13329570 | g-poss,g-fut,g-order
+İkinizə nə oldu? | Что с вами двоими случилось? | 13635511 | g-case,g-past,g-q,g-order
+Sizi heç kəs tapmayacaq. | Вас никто не найдёт. | 13334323 | g-neg,g-acc,g-fut,g-order
+Həqiqəti heç kim bilmir. | Никто не знает правды. | 13350477 | g-neg,g-acc,g-order
+O yağışı xoşlayır. | Он любит дождь. | 5331237 | g-pres,g-acc,g-order
+Onun yolu keçdiyini gördüm. | Я видел, как он переходил дорогу. | 13329928 | g-acc,g-past,g-rel
+O nə idi? | Что это было? | 13785786 | g-past,g-q,g-order
