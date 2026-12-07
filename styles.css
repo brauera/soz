@@ -1,6 +1,7 @@
 /*
- * Тема: яркая и «игровая». Основной цвет — фиолетовый, у каждого этапа свой цвет,
- * кнопки и карточки с объёмной нижней гранью (--lip).
+ * Тема: яркая и «игровая», но со спокойной палитрой: один основной цвет (фиолетовый),
+ * зелёный и красный — только для «верно / неверно», оранжевый — только огонёк серии.
+ * Кнопки и карточки с объёмной нижней гранью (--lip).
  */
 :root {
   --bg: #f6f4ff;
@@ -21,7 +22,6 @@
   --bad-dark: #c2383d;
   --bad-soft: #ffe6e7;
   --flame: #ff8a00;
-  --xp: #f5a800;
   --shadow: 0 4px 0 var(--lip);
   --radius: 20px;
   --tabbar-h: 68px;
@@ -48,7 +48,6 @@
     --bad-dark: #d9484d;
     --bad-soft: #3d1b1e;
     --flame: #ffa033;
-    --xp: #ffc53d;
     --shadow: 0 4px 0 var(--lip);
     color-scheme: dark;
   }
@@ -73,7 +72,6 @@
   --bad-dark: #d9484d;
   --bad-soft: #3d1b1e;
   --flame: #ffa033;
-  --xp: #ffc53d;
   --shadow: 0 4px 0 var(--lip);
   color-scheme: dark;
 }
@@ -371,7 +369,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .w { display: flex; align-items: center; gap: 10px; padding: 8px 6px 8px 14px; border-top: 1px solid var(--line); }
 .w:first-child { border-top: 0; }
 .w .st { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.w.learning .st { background: var(--flame); }
+.w.learning .st { background: var(--accent); }
 .w.learned .st { background: var(--good); }
 .w.hidden { opacity: .55; }
 .w-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -561,7 +559,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .tile:disabled { opacity: .55; cursor: default; }
 .tile.good { border-color: var(--good); background: var(--good-soft); }
 .tile.bad { border-color: var(--bad); background: var(--bad-soft); }
-.tile.moved { border-color: var(--flame); }
+.tile.moved { border-color: var(--accent); }
 
 .sent-actions { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
 .sent-actions .btn { margin-left: auto; min-width: 150px; min-height: 50px; }
@@ -633,7 +631,7 @@ body.sheet-open { overflow: hidden; }
 .hits li { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
 .hit-src { font-size: 12px; margin-bottom: 2px; }
 .hit-text { font-size: 15px; overflow-wrap: anywhere; }
-mark { background: color-mix(in srgb, var(--flame) 30%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
 
 /* ---------- уровни сложности и примеры ---------- */
 
@@ -1027,17 +1025,15 @@ h1, h2, h3, b, strong { font-weight: 800; }
 }
 .logo.xl { width: 96px; height: 96px; border-radius: 28px; box-shadow: 0 7px 0 var(--accent-dark); }
 .xp, .streak { border: 2px solid var(--line); box-shadow: 0 3px 0 var(--lip); padding: 5px 12px; }
-.xp { color: var(--xp); }
-.xp svg { fill: var(--xp); }
+.xp { color: var(--accent); }
+.xp svg { fill: var(--accent); }
 .streak.lit { border-color: color-mix(in srgb, var(--flame) 50%, var(--line)); }
 .page { font-size: 30px; }
 
 .goal-head span { font-weight: 800; }
-.goal .bar i { background: linear-gradient(180deg, color-mix(in srgb, var(--flame) 70%, #fff), var(--flame)); }
 .day { font-weight: 700; }
-.day .dot { width: 28px; height: 28px; background: conic-gradient(var(--flame) calc(var(--p) * 360deg), var(--surface-2) 0); }
-.day.met .dot::after { background: var(--flame); }
-.day.met .dot { box-shadow: 0 3px 0 color-mix(in srgb, var(--flame) 70%, #000); }
+.day .dot { width: 28px; height: 28px; }
+.day.met .dot { box-shadow: 0 3px 0 var(--accent-dark); }
 
 .daily { background: linear-gradient(120deg, var(--accent-soft), var(--surface) 75%); }
 .daily-main b { font-size: 17px; }
@@ -1116,19 +1112,26 @@ table.forms tr.hit td { background: color-mix(in srgb, var(--good) 22%, transpar
 .w-main b { font-weight: 700; }
 .list-head { font-weight: 800; }
 
-/* этапы: у каждого свой цвет (--c) и эмодзи */
+/* этапы: один основной цвет; выделен только текущий этап, пройденные — зелёной отметкой */
 .path-head b { font-size: 19px; }
-.stage { --c: var(--accent); --cd: var(--accent-dark); border: 2px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
-.stage.cur { border-color: var(--c); box-shadow: 0 5px 0 var(--cd); }
-.stage-head { padding: 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 80%, #fff), var(--c) 70%); color: #fff; }
-.stage-num { width: 54px; height: 54px; border-radius: 18px; background: rgb(255 255 255 / 24%); color: #fff; font-size: 29px; line-height: 1; }
-.stage.cur .stage-num, .stage.done .stage-num { background: rgb(255 255 255 / 24%); color: #fff; }
-.stage-kicker, .stage.cur .stage-kicker, .stage.done .stage-kicker { color: rgb(255 255 255 / 88%); }
+.stage { border: 2px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
+.stage.cur { border-color: var(--accent); box-shadow: 0 5px 0 var(--accent-dark); }
+.stage-head { padding: 14px; background: var(--surface); color: var(--text); }
+.stage.cur .stage-head { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent) 70%); color: #fff; }
+.stage-num { width: 54px; height: 54px; border-radius: 18px; background: var(--surface-2); color: inherit; font-size: 29px; line-height: 1; }
+.stage.cur .stage-num { background: rgb(255 255 255 / 24%); color: #fff; }
+.stage.done .stage-num { background: var(--good-soft); }
+.stage-kicker { color: var(--muted); }
+.stage.cur .stage-kicker { color: rgb(255 255 255 / 88%); }
+.stage.done .stage-kicker { color: var(--good); }
 .stage-main b { font-size: 20px; }
-.stage-sub { color: rgb(255 255 255 / 90%); font-weight: 600; }
-.stage-count { padding: 3px 10px; border-radius: 99px; background: rgb(0 0 0 / 18%); color: #fff; font-weight: 800; }
-.stage-bar { margin: 0; height: 8px; border-radius: 0; background: color-mix(in srgb, var(--c) 24%, var(--surface)); }
-.stage-bar i, .stage.done .stage-bar i { background: var(--cd); border-radius: 0 99px 99px 0; }
+.stage-sub { color: var(--muted); font-weight: 600; }
+.stage.cur .stage-sub { color: rgb(255 255 255 / 90%); }
+.stage-count { padding: 3px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-weight: 800; }
+.stage.cur .stage-count { background: rgb(0 0 0 / 18%); color: #fff; }
+.stage-bar { margin: 0; height: 8px; border-radius: 0; background: var(--surface-2); }
+.stage-bar i { background: var(--accent); border-radius: 0 99px 99px 0; }
+.stage.done .stage-bar i { background: var(--good); }
 .stage:not(.open) .stage-bar { border-radius: 0 0 22px 22px; }
 
 .nodes { border-top: 0; padding: 8px 10px 12px; }
@@ -1139,11 +1142,11 @@ table.forms tr.hit td { background: color-mix(in srgb, var(--good) 22%, transpar
 .node.n-story:not(.done):not(.cur) .n-ico, .node.n-check:not(.done):not(.cur) .n-ico { background: var(--surface); }
 .node.done .n-ico { background: var(--good); border-color: var(--good); color: #fff; box-shadow: 0 3px 0 var(--good-dark); }
 .node.done .n-ico svg { width: 24px; height: 24px; stroke-width: 3; }
-.node.cur .n-ico { background: color-mix(in srgb, var(--c) 16%, var(--surface)); border-color: var(--c); color: inherit; box-shadow: 0 3px 0 var(--cd), 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent); animation: bob 1.8s ease-in-out infinite; }
+.node.cur .n-ico { background: var(--accent-soft); border-color: var(--accent); color: inherit; box-shadow: 0 3px 0 var(--accent-dark), 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); animation: bob 1.8s ease-in-out infinite; }
 .n-main b { font-weight: 800; }
 .node.done .n-main b { font-weight: 700; color: var(--muted); }
 .n-prog { font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); }
-.btn.node-go { margin: 4px 6px 12px 68px; width: calc(100% - 74px); background: var(--c); border-color: var(--c); box-shadow: 0 4px 0 var(--cd); color: #fff; }
+.btn.node-go { margin: 4px 6px 12px 68px; width: calc(100% - 74px); }
 .btn.node-go:active { box-shadow: none; }
 @keyframes bob { 0%, 100% { transform: none; } 50% { transform: translateY(-4px); } }
 
@@ -1156,8 +1159,8 @@ table.guide-ex td:first-child { font-weight: 800; }
 .summary { padding-top: 8vh; position: relative; }
 .sum-emoji { font-size: 76px; line-height: 1; animation: pop-in .45s cubic-bezier(.2, 1.4, .4, 1); }
 .summary h2 { font-size: 29px; margin: 14px 0 18px; }
-.xp-gain { background: color-mix(in srgb, var(--xp) 20%, var(--surface)); color: var(--text); border: 2px solid var(--xp); box-shadow: 0 3px 0 color-mix(in srgb, var(--xp) 70%, #000); font-weight: 700; }
-.xp-gain svg { fill: var(--xp); }
+.xp-gain { background: var(--accent-soft); color: var(--text); border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 45%, var(--lip)); font-weight: 700; }
+.xp-gain svg { fill: var(--accent); }
 .sum-stage { border-width: 2px; box-shadow: var(--shadow); border-radius: 20px; }
 @keyframes pop-in { from { transform: scale(.3) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }

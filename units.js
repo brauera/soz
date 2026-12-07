@@ -427,19 +427,19 @@
   /*
    * Этапы курса — дорожка на главном экране. В этапе: блоки слов и грамматики (units),
    * шаг «Составляем предложения», история (story — id из data/stories.txt) и итоговая проверка.
-   * icon и color/dark — эмодзи и цвета этапа (dark — нижняя грань кнопок и карточки).
+   * icon — эмодзи этапа.
    */
   const STAGES = [
-    { id: 'e1', title: 'Знакомство', sub: 'буквы, приветствия, «я — …», семья', units: ['g-abc', 's-talk', 'g-cop', 's-people'], icon: '👋', color: '#1492d4', dark: '#0f76ad', story: 'st1' },
-    { id: 'e2', title: 'Мой мир', sub: 'числа, еда, «мой», «у меня есть»', units: ['g-harm', 's-num', 'g-poss', 's-food'], icon: '🍽️', color: '#e8590c', dark: '#bf4708', story: 'st2' },
-    { id: 'e3', title: 'В городе', sub: 'где, куда, откуда; транспорт и дом', units: ['g-case', 's-city', 'g-order', 's-home'], icon: '🏙️', color: '#7c5cfc', dark: '#5f41d9', story: 'st3' },
-    { id: 'e4', title: 'Каждый день', sub: 'настоящее время, «не», покупки, время', units: ['g-pres', 's-shop', 'g-neg', 's-time'], icon: '⏰', color: '#25994a', dark: '#1c7a3a', story: 'st4' },
-    { id: 'e5', title: 'Что было', sub: 'прошедшее время, «кого? чей?», работа, здоровье', units: ['g-acc', 's-work', 'g-past', 's-health'], icon: '📅', color: '#e64980', dark: '#c2386a', story: 'st5' },
-    { id: 'e6', title: 'Планы и вопросы', sub: 'вопросы, будущее время, чувства, погода', units: ['g-q', 's-feel', 'g-fut', 's-nature'], icon: '🌤️', color: '#0b93ab', dark: '#08778a', story: 'st6' },
-    { id: 'e7', title: 'Просьбы и желания', sub: 'просьбы, magic table, «хочу, нужно, могу»', units: ['g-imp', 'g-magic', 's-act', 'g-modal'], icon: '🙏', color: '#e5483d', dark: '#bf372e', story: 'st7' },
-    { id: 'e8', title: 'Сравниваем и уточняем', sub: 'качества, послелоги, сравнение', units: ['s-qual', 'g-post', 's-func', 'g-cmp'], icon: '⚖️', color: '#b57b00', dark: '#916200', story: 'st8' },
-    { id: 'e9', title: 'Сложные фразы', sub: 'уже сделал, если, который, когда', units: ['g-perf', 'g-cond', 'g-rel', 'g-conv', 'g-voice'], icon: '🧩', color: '#a855f7', dark: '#8a3fd6', story: 'st9' },
-    { id: 'e10', title: 'Свободная речь', sub: 'понятия, выражения, новое из конспекта', units: ['s-abstract', 's-idiom', 's-misc'], icon: '🗣️', color: '#0d9680', dark: '#0a7a68', story: 'st10' },
+    { id: 'e1', title: 'Знакомство', sub: 'буквы, приветствия, «я — …», семья', units: ['g-abc', 's-talk', 'g-cop', 's-people'], icon: '👋', story: 'st1' },
+    { id: 'e2', title: 'Мой мир', sub: 'числа, еда, «мой», «у меня есть»', units: ['g-harm', 's-num', 'g-poss', 's-food'], icon: '🍽️', story: 'st2' },
+    { id: 'e3', title: 'В городе', sub: 'где, куда, откуда; транспорт и дом', units: ['g-case', 's-city', 'g-order', 's-home'], icon: '🏙️', story: 'st3' },
+    { id: 'e4', title: 'Каждый день', sub: 'настоящее время, «не», покупки, время', units: ['g-pres', 's-shop', 'g-neg', 's-time'], icon: '⏰', story: 'st4' },
+    { id: 'e5', title: 'Что было', sub: 'прошедшее время, «кого? чей?», работа, здоровье', units: ['g-acc', 's-work', 'g-past', 's-health'], icon: '📅', story: 'st5' },
+    { id: 'e6', title: 'Планы и вопросы', sub: 'вопросы, будущее время, чувства, погода', units: ['g-q', 's-feel', 'g-fut', 's-nature'], icon: '🌤️', story: 'st6' },
+    { id: 'e7', title: 'Просьбы и желания', sub: 'просьбы, magic table, «хочу, нужно, могу»', units: ['g-imp', 'g-magic', 's-act', 'g-modal'], icon: '🙏', story: 'st7' },
+    { id: 'e8', title: 'Сравниваем и уточняем', sub: 'качества, послелоги, сравнение', units: ['s-qual', 'g-post', 's-func', 'g-cmp'], icon: '⚖️', story: 'st8' },
+    { id: 'e9', title: 'Сложные фразы', sub: 'уже сделал, если, который, когда', units: ['g-perf', 'g-cond', 'g-rel', 'g-conv', 'g-voice'], icon: '🧩', story: 'st9' },
+    { id: 'e10', title: 'Свободная речь', sub: 'понятия, выражения, новое из конспекта', units: ['s-abstract', 's-idiom', 's-misc'], icon: '🗣️', story: 'st10' },
   ];
 
   const byId = new Map(UNITS.map((u) => [u.id, u]));

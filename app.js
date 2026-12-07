@@ -2352,7 +2352,8 @@
     const SUM_EMOJI = { unit: '🎉', sent: '🧱', story: '📖', check: '🏁' };
     const emoji = !session.completed ? '⏸️' : !session.passed ? '💪'
       : /Этап \d+ пройден/.test(title) ? '🏆' : (node && SUM_EMOJI[node.kind]) || '🎉';
-    const COLORS = ['#6c47ff', '#ff8a00', '#1a9c55', '#e64980', '#1492d4', '#f5a800'];
+    // конфетти в оттенках основного цвета
+    const COLORS = ['#6c47ff', '#9179ff', '#b9a8ff', '#5231d6'];
     const confetti = !win ? '' : `<div class="confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, k) =>
       `<i style="left:${Math.round(Math.random() * 96) + 2}%;background:${COLORS[k % COLORS.length]};animation-delay:${(Math.random() * 0.9).toFixed(2)}s;animation-duration:${(2 + Math.random() * 1.4).toFixed(2)}s"></i>`).join('')}</div>`;
     $app.innerHTML = `
@@ -2501,7 +2502,7 @@
           ${cur ? `<button class="btn primary big node-go" data-act="nstart" data-n="${n.id}">${nodeStartLabel(n)}</button>` : ''}
         </li>`;
       }).join('')}</ol>`;
-      return `<section class="stage${x.complete ? ' done' : ''}${isCur ? ' cur' : ''}${open ? ' open' : ''}" style="--c:${st.color || ''};--cd:${st.dark || ''}">
+      return `<section class="stage${x.complete ? ' done' : ''}${isCur ? ' cur' : ''}${open ? ' open' : ''}">
         <button class="stage-head" data-act="stoggle" data-s="${st.id}" aria-expanded="${open}">
           <span class="stage-num" aria-hidden="true">${st.icon || k + 1}</span>
           <span class="stage-main"><span class="stage-kicker">Этап ${k + 1}${x.complete ? ' · пройден ⭐' : isCur ? ' · сейчас' : ''}</span>
