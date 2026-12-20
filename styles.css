@@ -1190,3 +1190,34 @@ table.guide-ex td:first-child { font-weight: 800; }
   outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
   outline-offset: 2px;
 }
+
+/* ---------- результат ответа закреплён внизу экрана ---------- */
+/* Как в Duolingo: после ответа снизу выезжает панель с результатом и кнопкой «Дальше». */
+
+.quiz .feedback,
+.quiz .story-next {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  max-width: 560px;
+  margin: 0 auto;
+  max-height: 72dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 24px 24px 0 0;
+  border-width: 2px 2px 0;
+  padding: 16px 16px calc(env(safe-area-inset-bottom) + 16px);
+  animation: sheet-up .22s ease-out;
+}
+.quiz .feedback,
+.quiz .feedback.ok,
+.quiz .feedback.bad { box-shadow: 0 -8px 28px rgb(30 20 70 / 14%); }
+.quiz .story-next { background: var(--bg); border: 0; box-shadow: 0 -8px 28px rgb(30 20 70 / 10%); }
+.quiz .feedback .fb-actions { margin-top: 12px; }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz .feedback, .quiz .story-next { animation: none; }
+}

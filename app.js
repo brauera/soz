@@ -2003,6 +2003,19 @@
       ${tabbar('home')}`;
   }
 
+  /*
+   * Блок с результатом ответа (и кнопка «Дальше» в истории) закреплён внизу экрана,
+   * чтобы продолжать без прокрутки. Снизу у задания — отступ на его высоту,
+   * чтобы варианты ответа можно было докрутить и увидеть над ним.
+   */
+  function pinFeedback() {
+    const quiz = $app.querySelector('.quiz');
+    if (!quiz) return;
+    const fb = quiz.querySelector('.feedback, .story-next');
+    quiz.classList.toggle('pinned', !!fb);
+    quiz.style.paddingBottom = fb ? `${fb.offsetHeight + 12}px` : '';
+  }
+
   function quizTop() {
     const done = session.idx;
     const total = session.queue.length;
@@ -2188,9 +2201,9 @@
         ${task}
         ${answered ? '<div class="page-actions story-next"><button class="btn primary big" data-act="next">Дальше</button></div>' : ''}
       </div>`;
-    // новая реплика и задание — внизу, прокручиваем к ним
-    const last = $app.querySelector('.story-next') || $app.querySelector('.story-task') || $app.querySelector('.sl.new');
-    if (last && last.scrollIntoView) last.scrollIntoView({ block: 'end' });
+    // новая реплика и задание — внизу: прокручиваем до конца, кнопка «Дальше» закреплена под ними
+    pinFeedback();
+    window.scrollTo(0, document.documentElement.scrollHeight);
     const btn = $app.querySelector('.story-next .btn');
     if (btn) btn.focus({ preventScroll: true });
   }
@@ -2671,7 +2684,7 @@
   function render() {
     document.body.dataset.view = view;
     if (!docText && view === 'home') return renderWelcome();
-    if (view === 'quiz' && q) return renderQuiz();
+    if (view === 'quiz' && q) { renderQuiz(); pinFeedback(); return; }
     if (view === 'summary' && session) return renderSummary();
     if (view === 'words') return renderWords();
     if (view === 'settings') return renderSettings();
